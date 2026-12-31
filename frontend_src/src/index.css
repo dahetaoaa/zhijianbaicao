@@ -1,0 +1,240 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@fontsource-variable/noto-serif-sc';
+@import '@fontsource-variable/noto-sans-sc';
+
+/*
+ * 「数字本草」设计令牌
+ * 松烟墨绿为主色，宣纸暖白为底，朱砂红作强调，少量金色点睛。
+ */
+:root {
+  --paper: oklch(0.965 0.012 85);
+  --paper-2: oklch(0.985 0.008 85);
+  --paper-3: oklch(0.935 0.018 82);
+  --ink: oklch(0.24 0.02 170);
+  --ink-2: oklch(0.42 0.02 170);
+  --ink-3: oklch(0.58 0.015 160);
+  --pine: oklch(0.42 0.06 165);
+  --pine-2: oklch(0.52 0.07 165);
+  --pine-3: oklch(0.33 0.05 165);
+  --pine-soft: oklch(0.92 0.03 160);
+  --cinnabar: oklch(0.55 0.17 30);
+  --cinnabar-soft: oklch(0.94 0.04 30);
+  --gold: oklch(0.74 0.12 85);
+  --gold-soft: oklch(0.95 0.05 90);
+  --line: oklch(0.86 0.018 80);
+  --line-2: oklch(0.78 0.02 80);
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper-2);
+  --card-foreground: var(--ink);
+  --popover: var(--paper-2);
+  --popover-foreground: var(--ink);
+  --primary: var(--pine);
+  --primary-foreground: oklch(0.985 0.008 85);
+  --secondary: var(--paper-3);
+  --secondary-foreground: var(--ink);
+  --muted: var(--paper-3);
+  --muted-foreground: var(--ink-2);
+  --accent: var(--pine-soft);
+  --accent-foreground: var(--pine-3);
+  --destructive: var(--cinnabar);
+  --destructive-foreground: oklch(0.985 0.008 85);
+  --border: var(--line);
+  --input: var(--line-2);
+  --ring: var(--pine-2);
+  --radius: 0.875rem;
+
+  --font-serif: 'Noto Serif SC Variable', 'Songti SC', 'STSong', 'SimSun', serif;
+  --font-sans: 'Noto Sans SC Variable', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-paper-3: var(--paper-3);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-pine: var(--pine);
+  --color-pine-2: var(--pine-2);
+  --color-pine-3: var(--pine-3);
+  --color-pine-soft: var(--pine-soft);
+  --color-cinnabar: var(--cinnabar);
+  --color-cinnabar-soft: var(--cinnabar-soft);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 3px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --radius-2xl: calc(var(--radius) + 12px);
+
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  --shadow-paper: 0 1px 2px oklch(0.3 0.02 80 / 0.06), 0 8px 24px -12px oklch(0.3 0.02 80 / 0.18);
+  --shadow-lift: 0 2px 6px oklch(0.3 0.02 80 / 0.08), 0 20px 40px -16px oklch(0.3 0.02 80 / 0.28);
+
+  --animate-breathe: breathe 2.4s ease-in-out infinite;
+  --animate-scan: scan 2.6s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-ink: ink 1.2s ease-out forwards;
+
+  @keyframes breathe {
+    0%, 100% { opacity: 0.55; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.06); }
+  }
+  @keyframes scan {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -10px, 0); }
+  }
+  @keyframes ink {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: 'palt' 1;
+    min-height: 100dvh;
+  }
+  ::selection {
+    background: var(--pine-soft);
+    color: var(--pine-3);
+  }
+  h1, h2, h3, .font-serif {
+    font-family: var(--font-serif);
+  }
+}
+
+@layer utilities {
+  /* 极淡的纸纹颗粒：用 SVG 噪点叠在背景上 */
+  .paper-grain {
+    position: relative;
+  }
+  .paper-grain::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.55;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0 0.2 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+  }
+  .hairline {
+    border: 1px solid var(--line);
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .vertical-text {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    letter-spacing: 0.35em;
+  }
+  .seal {
+    @apply inline-flex items-center justify-center font-serif font-semibold text-cinnabar;
+    border: 1.5px solid var(--cinnabar);
+    border-radius: 4px;
+    box-shadow: inset 0 0 0 1px oklch(0.55 0.17 30 / 0.15);
+  }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+  .mask-fade-b {
+    mask-image: linear-gradient(to bottom, black 70%, transparent);
+  }
+}
+
+/* 旧版报告 HTML（带内联蓝色样式）统一到本草配色 */
+.report-html h2 {
+  font-family: var(--font-serif);
+  color: var(--pine-3) !important;
+  border-color: var(--line) !important;
+}
+.report-html h3 {
+  font-family: var(--font-serif);
+  color: var(--pine-3) !important;
+  border-color: var(--pine) !important;
+}
+.report-html h4 {
+  color: var(--pine) !important;
+}
+.report-html p {
+  margin: 0.35rem 0;
+}
+.report-html div[style*='background-color:#f0f9ff'],
+.report-html div[style*='background-color:#f5f5f5'] {
+  background-color: var(--paper-3) !important;
+  border-color: var(--line) !important;
+}
+
+/* 打印：只输出 .print-area */
+@media print {
+  @page {
+    margin: 16mm;
+  }
+  body {
+    background: white !important;
+  }
+  body * {
+    visibility: hidden;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: absolute !important;
+    inset: 0 auto auto 0 !important;
+    width: 100% !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: white !important;
+  }
+  .paper-grain::before {
+    display: none;
+  }
+}

@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我的药方 · 药方核验</title>
+<style>
+  :root{
+    --ink:#1f423a; --line:#d9d0c0; --card:#fffdf8; --bg:#f4f1e8;
+    --muted:#6b7a72; --gold:#b08d3e; --green:#2f5d50; --soft:#eef3f0;
+    --danger:#b3402a; --ok:#2e7d5b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+       background:var(--bg);color:var(--ink)}
+  header{background:var(--green);color:#fff;padding:14px 20px}
+  header h1{font-size:17px;margin:0;font-weight:600}
+  header .sub{font-size:12px;opacity:.85;margin-top:2px}
+  main{max-width:860px;margin:0 auto;padding:18px 14px 70px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+        padding:16px 18px;box-shadow:0 4px 18px rgba(31,66,58,.06);margin-bottom:14px}
+  h2{font-size:15px;margin:0 0 12px}
+  .pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px}
+  .pill.wait{background:#f6ecd8;color:#8a6d1f}
+  .pill.done{background:#e2f0e9;color:var(--ok)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+  .kv{background:var(--soft);border-radius:9px;padding:8px 12px;font-size:13px}
+  .kv b{display:block;color:var(--muted);font-weight:500;font-size:11px;margin-bottom:2px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{color:var(--muted);font-weight:500;text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+  td{padding:9px 8px;border-bottom:1px solid #eee9dd}
+  .btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 14px;
+       font-size:13px;cursor:pointer;color:var(--ink)}
+  .btn:hover{background:var(--soft)}
+  .btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .note{font-size:12px;color:var(--muted)}
+  .empty{text-align:center;color:var(--muted);padding:36px 0;font-size:14px}
+  .herb-chip{display:inline-flex;align-items:center;gap:5px;background:var(--soft);
+             border-radius:99px;padding:4px 12px;margin:3px;font-size:13px}
+  .herb-chip.ok{background:#e2f0e9;color:var(--ok)}
+  .herb-chip.miss{background:#f7e3de;color:var(--danger)}
+  .herb-chip.extra{background:#f6ecd8;color:#8a6d1f}
+  #stage{position:relative;border-radius:12px;overflow:hidden;background:#111;max-height:420px}
+  #stage canvas,#stage video,#stage img{width:100%;display:block;max-height:420px;object-fit:contain}
+  .voice{background:#e2f0e9;color:var(--ok);border-radius:9px;padding:9px 12px;font-size:13px;margin-top:10px}
+  .voice.bad{background:#f7e3de;color:var(--danger)}
+  .spin{display:inline-block;width:13px;height:13px;border:2px solid #fff6;
+        border-top-color:#fff;border-radius:50%;animation:r .8s linear infinite;vertical-align:-2px}
+  @keyframes r{to{transform:rotate(360deg)}}
+  .mode{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:var(--ok);
+         color:#fff;padding:10px 20px;border-radius:99px;font-size:14px;display:none}
+  input[type=file]{display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>我的药方</h1>
+  <div class="sub">查看医生处方 · 自动识别药材</div>
+</header>
+<main>
+  <div class="card" id="rxCard">
+    <h2>💊 处方 <span id="statusPill" class="pill wait"></span></h2>
+    <div id="rxBox"><div class="empty">加载中…</div></div>
+  </div>
+
+  <div class="card" id="matchCard" style="display:none">
+    <h2>🏥 为您匹配的接诊医生</h2>
+    <div class="grid" id="matchInfo"></div>
+  </div>
+
+  <div class="card">
+    <h2>🔍 药材识别与药方核验</h2>
+    <p class="note">把药材摊开放到镜头前，开启后每秒自动识别一次，下方显示药名与置信度。有处方时会同时逐味核对。</p>
+    <div class="mode">
+      <button class="btn primary" id="camBtn" onclick="openCamera()">📷 开启自动识别</button>
+      <button class="btn" id="pauseBtn" style="display:none" onclick="toggleSampling()">暂停识别</button>
+      <button class="btn" id="closeBtn" style="display:none" onclick="stopCamera()">关闭摄像头</button>
+      <button class="btn" onclick="fileInput.click()">🖼 上传图片</button>
+      <input type="file" id="fileInput" accept="image/*" onchange="onFile(this)">
+      <button class="btn" id="verifyBtn" style="display:none" onclick="verify()">开始识别</button>
+    </div>
+    <p class="note" id="scanStatus" role="status">摄像头未开启，也可上传图片识别。</p>
+    <div id="stage"></div>
+    <div id="resultBox" style="margin-top:12px"></div>
+  </div>
+</main>
+<div class="toast" id="toast"></div>
+
+<video id="cam" autoplay playsinline muted style="display:none"></video>
+<canvas id="shot" style="display:none"></canvas>
+
+<script>
+const API = '/api/ai_doctor';
+const $ = id => document.getElementById(id);
+const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const qs = new URLSearchParams(location.search);
+let CONSULT = null;       // 会诊记录
+let SHOT_DATA = null;     // 待核验的图片(dataURL)
+let STREAM = null;
+const SAMPLE_INTERVAL_MS = 1000;
+const CAMERA = $('cam');
+const SAMPLE_CANVAS = $('shot');
+let MODE = 'idle', GENERATION = 0, AUTO = false, TIMER = null;
+let IN_FLIGHT = null;
+
+function status(message){ $('scanStatus').textContent = message; }
+
+// 切换相机、图片、暂停状态时，丢弃旧请求，避免迟到的结果覆盖当前画面。
+function invalidate(){
+  GENERATION += 1;
+  window.clearInterval(TIMER); TIMER = null;
+  IN_FLIGHT?.abort();
+  return GENERATION;
+}
+
+function toastMsg(msg, ok=true){
+  const t=$('toast'); t.textContent=msg; t.style.background=ok?'var(--ok)':'var(--danger)';
+  t.style.display='block'; setTimeout(()=>t.style.display='none',2200);
+}
+
+async function fetchJSON(url, opt){
+  const r = await fetch(url, opt);
+  const j = await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(j.detail || ('HTTP '+r.status));
+  return j;
+}
+
+/* ---------------- 处方加载 ---------------- */
+async function load(){
+  const sid = qs.get('sid'), cid = qs.get('id');
+  if(!sid && !cid){
+    // 没带编号:显示最近一次问诊(方便演示;正式使用请用医生发来的链接)
+    try{
+      const j = await fetchJSON(`${API}/doctor/patients?limit=1`);
+      const latest = (j.patients||[])[0];
+      if(latest){
+        CONSULT = (await fetchJSON(`${API}/doctor/consultation/${latest.id}`)).consultation;
+        render();
+        const tip = document.createElement('p');
+        tip.className='note';
+        tip.style.cssText='margin-top:8px;padding:6px 10px;background:var(--soft);border-radius:8px';
+        tip.textContent='📌 正在显示最近一次问诊的药方。使用医生发送的链接可查看指定处方。';
+        $('rxBox').appendChild(tip);
+        return;
+      }
+    }catch(e){}
+    $('rxBox').innerHTML='<div class="empty">还没有问诊记录<br><span class="note">完成一次 AI 问诊后，药方会出现在这里</span></div>';
+    return;
+  }
+  try{
+    const j = await fetchJSON(`${API}/rx/${encodeURIComponent(sid || cid)}`);
+    CONSULT = j.consultation;
+    render();
+  }catch(e){
+    $('rxBox').innerHTML = `<div class="empty">${esc(e.message)}<br><span class="note">问诊编号：${esc(sid||cid||'')}</span></div>`;
+  }
+}
+
+function render(){
+  const c = CONSULT, rx = c.final_rx;
+  $('statusPill').textContent = c.status;
+  $('statusPill').className = 'pill ' + (c.status==='已开药'?'done':'wait');
+  if(!rx){ $('rxBox').innerHTML='<div class="empty">本次问诊未生成处方</div>'; return; }
+  const from = c.doctor_rx ? `医生 ${c.doctor_name||''} ${c.doctor_action||''}` : 'AI 参考（待医生确认）';
+  $('rxBox').innerHTML = `
+    <div class="grid" style="margin-bottom:10px">
+      <div class="kv"><b>患者</b>${esc(c.patient_name)}</div>
+      <div class="kv"><b>辨证</b>${esc(c.disease||'-')} · ${esc(c.syndrome||'-')}</div>
+      <div class="kv"><b>方剂</b>${esc(rx.formula_name||'-')}</div>
+      <div class="kv"><b>来源</b>${esc(from)}</div>
+    </div>
+    <table><thead><tr><th>药材</th><th>用量</th><th>角色</th><th>备注</th></tr></thead><tbody>
+      ${(rx.items||[]).map(i=>`<tr><td><b>${esc(i.herb)}</b></td><td>${esc(i.dose||'')}</td>
+        <td>${esc(i.role||'')}</td><td class="note">${esc(i.note||'')}</td></tr>`).join('')}
+    </tbody></table>
+    <div class="grid" style="margin-top:10px">
+      <div class="kv"><b>治法</b>${esc(rx.principle||'-')}</div>
+      <div class="kv"><b>用法</b>${esc(rx.usage||'-')}</div>
+      <div class="kv"><b>疗程</b>${esc(rx.course||'-')}</div>
+    </div>
+    ${(rx.cautions&&rx.cautions.length)?`<p class="note" style="margin-top:8px">⚠️ 注意：${rx.cautions.map(esc).join('；')}</p>`:''}
+    ${c.doctor_note?`<p class="note" style="margin-top:6px">医生备注：${esc(c.doctor_note)}</p>`:''}`;
+  loadMatch(c.session_id);
+}
+
+/* 自动匹配科室医生(剧本:综合科8室 孙医生) */
+async function loadMatch(sessionId){
+  try{
+    const j = await fetchJSON(`${API}/match_doctor?session_id=${encodeURIComponent(sessionId||'')}`);
+    const d = j.doctor || {};
+    $('matchCard').style.display = '';
+    $('matchInfo').innerHTML = [
+      ['科室', d.department||'综合科'], ['诊室', d.room||'8室'],
+      ['接诊医生', d.name||'孙医生'], ['职称', d.title||'主治中医师'],
+    ].map(([k,v])=>`<div class="kv"><b>${k}</b>${esc(v)}</div>`).join('');
+  }catch(e){}
+}
+
+/* ---------------- 相机 / 上传 ---------------- */
+async function openCamera(){
+  stopCamera(false);
+  const generation = GENERATION;
+  MODE = 'starting';
+  $('camBtn').disabled = true;
+  $('closeBtn').style.display = '';
+  status('正在打开摄像头…');
+  try{
+    if(!navigator.mediaDevices?.getUserMedia) throw new Error('请使用 HTTPS 或 localhost 访问以启用摄像头');
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video:{facingMode:'environment', width:{ideal:1280}, height:{ideal:720}}, audio:false});
+    if(generation !== GENERATION){ stream.getTracks().forEach(t=>t.stop()); return; }
+    STREAM = stream;
+    const wrap = document.createElement('div');
+    wrap.style.cssText = 'position:relative;margin:auto';
+    CAMERA.style.display = '';
+    CAMERA.srcObject = stream;
+    wrap.appendChild(CAMERA);
+    $('stage').replaceChildren(wrap);
+    stream.getVideoTracks().forEach(track=>track.onended=()=>{
+      if(STREAM !== stream) return;
+      stopCamera(); status('摄像头连接已中断，请重新开启。');
+    });
+    await CAMERA.play();
+    if(generation !== GENERATION) return;
+    wrap.style.maxWidth = `${420 * (CAMERA.videoWidth || 1280) / (CAMERA.videoHeight || 720)}px`;
+    MODE = 'camera'; AUTO = true;
+    SHOT_DATA = null;
+    $('verifyBtn').style.display = 'none';
+    $('pauseBtn').style.display = '';
+    $('pauseBtn').textContent = '暂停识别';
+    $('resultBox').innerHTML = '<p class="note">等待第一帧识别结果…</p>';
+    startSampling();
+  }catch(e){
+    if(generation !== GENERATION) return;
+    stopCamera(false);
+    status('相机打开失败：'+e.message+'，可使用「上传图片」。');
+  }
+}
+
+function stopCamera(showStatus=true){
+  invalidate(); AUTO = false; MODE = 'idle';
+  if(STREAM){ STREAM.getTracks().forEach(t=>{t.onended=null; t.stop();}); STREAM=null; }
+  CAMERA.pause(); CAMERA.srcObject = null; CAMERA.style.display='none';
+  // 保留视频节点，重新开启时继续使用，避免替换 stage 后找不到相机。
+  document.body.appendChild(CAMERA);
+  $('stage').replaceChildren();
+  $('camBtn').disabled = false;
+  $('pauseBtn').style.display = 'none';
+  $('closeBtn').style.display = 'none';
+  $('verifyBtn').style.display = 'none';
+  if(showStatus) status('摄像头已关闭。下方保留最后一次识别结果。');
+}
+
+function startSampling(){
+  window.clearInterval(TIMER); TIMER = null;
+  if(MODE !== 'camera' || !AUTO) return;
+  if(document.hidden){ status('页面已切到后台，自动识别暂时暂停。'); return; }
+  status('自动识别中 · 每秒采样一次');
+  void sample();
+  TIMER = window.setInterval(()=>void sample(), SAMPLE_INTERVAL_MS);
+}
+
+function toggleSampling(){
+  if(MODE !== 'camera') return;
+  AUTO = !AUTO;
+  invalidate();
+  $('pauseBtn').textContent = AUTO ? '暂停识别' : '继续识别';
+  if(AUTO) startSampling();
+  else status('已暂停识别，下方保留最后一次结果。');
+}
+
+async function sample(){
+  // 同时最多一个请求；慢帧直接跳过，不积压过时画面。
+  if(MODE !== 'camera' || !AUTO || document.hidden || IN_FLIGHT) return;
+  if(CAMERA.readyState < 2 || !CAMERA.videoWidth || CAMERA.paused) return;
+  try{
+    const scale = Math.min(1, 960 / CAMERA.videoWidth);
+    SAMPLE_CANVAS.width = Math.round(CAMERA.videoWidth * scale);
+    SAMPLE_CANVAS.height = Math.round(CAMERA.videoHeight * scale);
+    SAMPLE_CANVAS.getContext('2d').drawImage(CAMERA, 0, 0, SAMPLE_CANVAS.width, SAMPLE_CANVAS.height);
+    await recognize(SAMPLE_CANVAS.toDataURL('image/jpeg', .82), true);
+  }catch(e){ status('暂时无法获取摄像头画面，下一秒自动重试。'); }
+}
+
+function onFile(inp){
+  const f = inp.files && inp.files[0];
+  if(!f) return;
+  stopCamera(false);
+  const generation = GENERATION;
+  MODE = 'image'; SHOT_DATA = null;
+  status('正在读取图片…');
+  const rd = new FileReader();
+  rd.onload = () => { if(generation === GENERATION) setShot(rd.result, generation); };
+  rd.onerror = () => { if(generation === GENERATION) status('图片读取失败，请重新选择。'); };
+  rd.readAsDataURL(f);
+  inp.value='';
+}
+
+function setShot(dataUrl, generation=GENERATION){
+  const img = new Image();
+  img.onload = ()=>{
+    if(generation !== GENERATION) return;
+    SHOT_DATA = dataUrl;
+    const stage = $('stage');
+    stage.innerHTML=''; stage.style.position='relative';
+    const wrap = document.createElement('div');
+    wrap.style.cssText = `position:relative;margin:auto;max-width:${420 * img.naturalWidth / img.naturalHeight}px`;
+    wrap.appendChild(img);
+    const cv = document.createElement('canvas');
+    cv.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none';
+    cv.id='overlay';
+    wrap.appendChild(cv);
+    stage.appendChild(wrap);
+    cv.width = img.naturalWidth; cv.height = img.naturalHeight;
+    $('verifyBtn').style.display='';
+    $('resultBox').replaceChildren();
+    status('图片已就绪，点击「开始识别」。');
+  };
+  img.onerror = ()=>{ if(generation === GENERATION) status('图片无法解码，请选择 JPG、PNG 或 WebP 图片。'); };
+  img.src = dataUrl;
+}
+
+/* ---------------- YOLO 核验 ---------------- */
+async function verify(){
+  if(MODE !== 'image' || !SHOT_DATA || IN_FLIGHT) return;
+  await recognize(SHOT_DATA, false);
+}
+
+async function recognize(image, automatic){
+  if(IN_FLIGHT) return;
+  const generation = GENERATION;
+  const rx = CONSULT && CONSULT.final_rx;
+  const targets = [...new Set(rx ? (rx.items||[]).map(i=>i.herb).filter(Boolean) : [])];
+  const controller = new AbortController();
+  IN_FLIGHT = controller;
+  const started = performance.now();
+  const timeout = window.setTimeout(()=>controller.abort(), 10000);
+  if(!automatic){ $('verifyBtn').disabled=true; $('verifyBtn').textContent='识别中…'; }
+  try{
+    const r = await fetch('/api/detect_formula', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      signal:controller.signal,
+      body: JSON.stringify({image, target_herbs: targets})});
+    const j = await r.json();
+    if(!r.ok) throw new Error((j.detail&&j.detail.error) || j.error || ('HTTP '+r.status));
+    if(generation !== GENERATION) return;
+    renderResult(j, targets);
+    status(`${automatic ? '自动识别中 · 每秒采样一次' : '图片识别完成'} · 最近更新 ${new Date().toLocaleTimeString('zh-CN', {hour12:false})} · 耗时 ${Math.round(performance.now()-started)} ms`);
+  }catch(e){
+    if(generation !== GENERATION) return;
+    const message = e.name === 'AbortError' ? '请求超时' : e.message;
+    status(`识别失败：${message}。${automatic ? '将自动重试；下方为上次结果。' : '请重试。'}`);
+  }finally{
+    window.clearTimeout(timeout);
+    if(IN_FLIGHT === controller) IN_FLIGHT = null;
+    $('verifyBtn').disabled=false; $('verifyBtn').textContent='开始识别';
+  }
+}
+
+function renderResult(j, targets){
+  const dets = j.detections || [];
+  const best = new Map();
+  for(const d of dets){
+    if(!best.has(d.class_name) || d.confidence > best.get(d.class_name).confidence) best.set(d.class_name, d);
+  }
+  const found = new Set(best.keys());
+  const missing = targets.filter(t=>!found.has(t));
+  const extra = targets.length ? [...found].filter(n=>!targets.includes(n)) : [];
+
+  // 画框
+  const cv = $('overlay');
+  if(cv){
+    const ctx = cv.getContext('2d');
+    ctx.clearRect(0,0,cv.width,cv.height);
+    const colors = ['#2e7d5b','#b08d3e','#3a6fa8','#8a5cb0','#b3402a'];
+    dets.forEach((d,i)=>{
+      const [x,y,w,h] = d.bbox || [0,0,0,0];
+      if(!w && !h) return;
+      ctx.strokeStyle = colors[i%colors.length]; ctx.lineWidth = Math.max(2, cv.width/400);
+      ctx.strokeRect(x,y,w,h);
+      const label = `${d.class_name} ${(d.confidence*100|0)}%`;
+      ctx.font = `${Math.max(14, cv.width/45)}px sans-serif`;
+      const tw = ctx.measureText(label).width + 10;
+      ctx.fillStyle = colors[i%colors.length];
+      ctx.fillRect(x, Math.max(0, y-24), tw, 22);
+      ctx.fillStyle = '#fff'; ctx.fillText(label, x+5, Math.max(15, y-8));
+    });
+  }
+
+  $('resultBox').innerHTML = `
+    <div>
+      <b style="font-size:14px">当前画面检出的药材：</b><br>
+      ${best.size ? [...best.values()].map(d=>`<span class="herb-chip"><b>${esc(d.class_name)}</b> ${Math.round(d.confidence*100)}%</span>`).join('') :
+        '<p class="note">当前未检出药材，请把药材摊开、保持光线充足，并调整距离或角度。</p>'}
+    </div>
+    ${targets.length ? `
+    <div>
+      <b style="font-size:13px">处方药材核对：</b><br>
+      ${targets.map(t=>`<span class="herb-chip ${found.has(t)?'ok':'miss'}">${found.has(t)?'✅':'❌'} ${esc(t)}</span>`).join('')}
+      ${extra.map(n=>`<span class="herb-chip extra">➕ ${esc(n)}（多余）</span>`).join('')}
+    </div>
+    <div class="voice ${(!missing.length&&!extra.length)?'':'bad'}">
+      ${(!missing.length&&!extra.length) ? '✅ 当前画面已检出处方中的全部药材' :
+        (missing.length?`当前未检出：${missing.map(esc).join('、')}。`:'') +
+        (extra.length?`⚠️ 检测到多余药材：${extra.map(esc).join('、')}。`:'')}
+    </div>` : '<p class="note">当前没有可核对的处方，仅展示药材识别结果。</p>'}
+    <p class="note">共检出 ${best.size} 种药材、${dets.length} 个目标。百分比为模型置信度。当前模型支持 18 类药材；未检出不代表实物缺少。抓药请以纸质处方为准。</p>`;
+}
+
+document.addEventListener('visibilitychange', ()=>{
+  if(MODE !== 'camera') return;
+  if(document.hidden){
+    invalidate();
+    if(AUTO) status('页面已切到后台，自动识别暂时暂停。');
+  }else if(AUTO) startSampling();
+});
+window.addEventListener('pagehide', ()=>stopCamera(false));
+
+load();
+</script>
+</body>
+</html>

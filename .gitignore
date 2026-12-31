@@ -1,0 +1,50 @@
+# ---------- 依赖与构建产物 ----------
+node_modules/
+frontend_src/dist/
+frontend_src/.vite/
+*.tsbuildinfo
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+
+# ---------- 环境变量与密钥 ----------
+.env
+.env.local
+.env.*.local
+certs/
+*.pem
+*.key
+!frontend_src/.env.example
+!.env.example
+
+# ---------- 模型权重与语音样本（体积较大，不随仓库分发） ----------
+models/
+voice/models/
+*.pt
+*.pth
+*.onnx
+*.bin
+*.safetensors
+*.wav
+*.mp3
+*.m4a
+*.flac
+
+# ---------- 运行日志、数据库与缓存 ----------
+logs/
+voice/logs/
+*.log
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# ---------- 药材图库与演示文稿（体积较大，不随仓库分发） ----------
+database/imgs/
+*.pptx

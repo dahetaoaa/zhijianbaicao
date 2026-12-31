@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>登录 · 智鉴百草</title>
+<style>
+  :root{
+    --ink:#1f423a; --line:#d9d0c0; --card:#fffdf8; --bg:#f4f1e8;
+    --muted:#6b7a72; --gold:#b08d3e; --green:#2f5d50; --soft:#eef3f0;
+    --danger:#b3402a; --ok:#2e7d5b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+       background:linear-gradient(160deg,#2f5d50,#1f423a 55%,#16322c);min-height:100vh;
+       display:flex;align-items:center;justify-content:center;padding:24px;color:var(--ink)}
+  .wrap{width:100%;max-width:880px}
+  .brand{text-align:center;color:#fff;margin-bottom:26px}
+  .brand .logo{font-family:serif;font-size:30px;font-weight:700;letter-spacing:1px}
+  .brand .sub{font-size:13px;opacity:.85;margin-top:4px}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:640px){.cards{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;
+        padding:26px 24px;box-shadow:0 10px 40px rgba(0,0,0,.25);cursor:pointer;
+        transition:transform .15s,box-shadow .15s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 16px 50px rgba(0,0,0,.32)}
+  .card .ico{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;
+             justify-content:center;font-size:28px;margin-bottom:14px}
+  .card.doctor .ico{background:#e7f0ec}
+  .card.patient .ico{background:#f4ecdc}
+  .card h2{font-size:19px;margin:0 0 6px}
+  .card p{font-size:13px;color:var(--muted);margin:0 0 16px;line-height:1.6}
+  .tag{display:inline-block;font-size:11px;padding:2px 9px;border-radius:99px;
+       background:var(--soft);color:var(--muted);margin-bottom:10px}
+  .btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 16px;
+       font-size:14px;cursor:pointer;color:var(--ink);width:100%}
+  .btn.primary{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}
+  .btn.gold{background:var(--gold);border-color:var(--gold);color:#fff;font-weight:600}
+  .btn:hover{opacity:.92}
+  /* 面板 */
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;
+         padding:26px;box-shadow:0 10px 40px rgba(0,0,0,.25);max-width:440px;margin:0 auto}
+  .panel h2{font-size:18px;margin:0 0 16px}
+  label{font-size:13px;color:var(--muted);display:block;margin:12px 0 5px}
+  input{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 12px;
+        font-size:15px;font-family:inherit;color:var(--ink)}
+  .row{display:flex;gap:10px;margin-top:16px}
+  .back{color:var(--green);cursor:pointer;font-size:13px;margin-bottom:12px;display:inline-block}
+  .msg{font-size:13px;margin-top:12px;min-height:18px}
+  .msg.ok{color:var(--ok)} .msg.bad{color:var(--danger)}
+  .spin{display:inline-block;width:14px;height:14px;border:2px solid #fff6;
+        border-top-color:#fff;border-radius:50%;animation:r .8s linear infinite;vertical-align:-2px}
+  @keyframes r{to{transform:rotate(360deg)}}
+  #stage{position:relative;border-radius:12px;overflow:hidden;background:#111;margin-top:12px}
+  #stage video{width:100%;display:block;max-height:300px;object-fit:cover}
+  .cam-btn{position:absolute;bottom:12px;left:50%;transform:translateX(-50%)}
+  .footer{text-align:center;color:#ffffff88;font-size:12px;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ 身份选择 ============ -->
+  <div id="chooseView">
+    <div class="brand">
+      <div class="logo">智鉴百草</div>
+      <div class="sub">视语协同的中医健康智诊智验平台</div>
+    </div>
+    <div class="cards">
+      <div class="card patient" onclick="showPatient()">
+        <div class="ico">🧑</div>
+        <div class="tag">普通用户</div>
+        <h2>我是患者</h2>
+        <p>姓名 + 手机号登录，或人脸识别。登录后进入 AI 语音问诊，报告与药方自动归档。</p>
+        <button class="btn primary" type="button">进入患者登录</button>
+      </div>
+      <div class="card doctor" onclick="showDoctor()">
+        <div class="ico">🩺</div>
+        <div class="tag">医护入口</div>
+        <h2>我是医生</h2>
+        <p>人脸识别登录（默认）。登录后进入医生工作台，复核 AI 问诊患者并开药。</p>
+        <button class="btn gold" type="button">进入医生登录</button>
+      </div>
+    </div>
+    <div class="footer">登录即代表同意《智鉴百草使用条款》</div>
+  </div>
+
+  <!-- ============ 医生登录 ============ -->
+  <div id="doctorView" style="display:none">
+    <div class="panel">
+      <span class="back" onclick="back()">← 返回身份选择</span>
+      <h2>🩺 医生登录 · 人脸识别</h2>
+      <p style="font-size:13px;color:var(--muted)">请将面部对准摄像头，点击「开始识别」完成登录。</p>
+      <div id="stage"></div>
+      <div class="row">
+        <button class="btn gold" id="dOpenBtn" onclick="openCam('doctor')">📷 打开摄像头</button>
+        <button class="btn" style="display:none" id="dShotBtn" onclick="capture('doctor')">📸 拍照识别</button>
+      </div>
+      <div class="msg" id="dMsg"></div>
+    </div>
+  </div>
+
+  <!-- ============ 患者登录 ============ -->
+  <div id="patientView" style="display:none">
+    <div class="panel">
+      <span class="back" onclick="back()">← 返回身份选择</span>
+      <h2>🧑 患者登录</h2>
+      <label>姓名</label>
+      <input id="pName" placeholder="注册时的姓名">
+      <label>手机号</label>
+      <input id="pPhone" inputmode="numeric" maxlength="11" placeholder="11 位手机号">
+      <div class="row">
+        <button class="btn primary" id="pLoginBtn" onclick="patientLogin()">登录</button>
+        <button class="btn" onclick="patientFace()">📷 人脸登录</button>
+      </div>
+      <div class="msg" id="pMsg"></div>
+      <div id="pStage"></div>
+    </div>
+  </div>
+
+</div>
+
+<video id="cam" autoplay playsinline muted style="display:none"></video>
+<script>
+const $ = id => document.getElementById(id);
+const qs = new URLSearchParams(location.search);
+let STREAM = null, MODE = null;
+
+async function postJSON(url, body){
+  const r = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'},
+                              body: JSON.stringify(body||{})});
+  const j = await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(j.detail?.message || j.detail || j.message || ('HTTP '+r.status));
+  return j;
+}
+function msg(id, txt, ok){ const el=$(id); el.textContent=txt; el.className='msg '+(ok?'ok':'bad'); }
+
+/* ---------- 视图切换 ---------- */
+function show(view){ ['chooseView','doctorView','patientView'].forEach(v=>$(v).style.display = v===view?'':'none'); }
+function back(){ stopCam(); show('chooseView'); }
+function showDoctor(){ show('doctorView'); }
+function showPatient(){ show('patientView'); }
+
+/* ---------- 摄像头 ---------- */
+async function openCam(mode){
+  MODE = mode;
+  try{
+    STREAM = await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:960}},audio:false});
+    const v = $('cam'); v.srcObject = STREAM; v.style.display='';
+    const stage = $('stage'); stage.innerHTML=''; stage.appendChild(v);
+    if(mode==='doctor'){ $('dOpenBtn').style.display='none'; $('dShotBtn').style.display=''; }
+  }catch(e){ msg('dMsg','摄像头打开失败：'+e.message+'（请允许摄像头权限）',false); }
+}
+function stopCam(){ if(STREAM){STREAM.getTracks().forEach(t=>t.stop());STREAM=null;} $('cam').style.display='none'; }
+
+function capture(mode){
+  const v=$('cam'); if(!v.srcObject){ msg('dMsg','请先打开摄像头',false); return; }
+  const cv=document.createElement('canvas'); cv.width=v.videoWidth||640; cv.height=v.videoHeight||480;
+  cv.getContext('2d').drawImage(v,0,0,cv.width,cv.height);
+  stopCam();
+  $('stage').innerHTML='<img src="'+cv.toDataURL('image/jpeg',0.85)+'" style="width:100%;border-radius:12px;max-height:280px;object-fit:cover">';
+  if(mode==='doctor') doctorFaceLogin(cv.toDataURL('image/jpeg',0.85));
+}
+
+/* ---------- 医生人脸登录(剧本) ---------- */
+async function doctorFaceLogin(dataUrl){
+  $('dShotBtn').style.display='none';
+  msg('dMsg','人脸识别中…');
+  $('dMsg').innerHTML='<span class="spin" style="border-color:#6663;border-top-color:var(--green)"></span> 人脸识别中…';
+  try{
+    const j = await postJSON('/api/ai_doctor/doctor/face_login', {image:dataUrl});
+    const doc = j.doctor || {};
+    msg('dMsg', `✓ 识别成功，欢迎 ${doc.name} · ${doc.department}${doc.room}，正在进入医生工作台…`, true);
+    setTimeout(()=> location.href='/doctor/', 700);
+  }catch(e){ msg('dMsg','识别失败：'+e.message,false); $('dShotBtn').style.display=''; }
+}
+
+/* ---------- 患者登录(姓名+手机号,未注册自动注册) ---------- */
+async function patientLogin(){
+  const name=$('pName').value.trim(), phone=$('pPhone').value.trim();
+  if(!name||!phone){ msg('pMsg','请填写姓名和手机号',false); return; }
+  if(!/^1\d{10}$/.test(phone)){ msg('pMsg','手机号格式不正确',false); return; }
+  const btn=$('pLoginBtn'); btn.disabled=true; btn.innerHTML='<span class="spin"></span> 登录中…';
+  msg('pMsg','登录中…',true);
+  try{
+    try{
+      await postJSON('/api/auth/login',{name,phone});
+    }catch(e){
+      // 未注册 -> 自动注册再登录(剧本:演示零门槛)
+      await postJSON('/api/auth/register',{name,phone});
+    }
+    msg('pMsg','✓ 登录成功，正在进入首页…',true);
+    setTimeout(()=> location.href='/', 600);
+  }catch(e){ msg('pMsg','登录失败：'+e.message,false); }
+  finally{ btn.disabled=false; btn.textContent='登录'; }
+}
+
+/* ---------- 患者人脸登录 ---------- */
+function patientFace(){
+  // 复用摄像头拍一张,走大项目 /api/face_login
+  openCamPatient();
+}
+function openCamPatient(){
+  (async()=>{
+    try{
+      STREAM = await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});
+      const v=$('cam'); v.srcObject=STREAM; v.style.display='';
+      const st=$('pStage'); st.innerHTML=''; st.appendChild(v);
+      const b=document.createElement('button');
+      b.className='btn primary'; b.textContent='📸 拍照识别'; b.style.marginTop='10px';
+      b.onclick=()=>patientFaceLogin();
+      st.appendChild(b);
+    }catch(e){ msg('pMsg','摄像头打开失败：'+e.message,false); }
+  })();
+}
+async function patientFaceLogin(){
+  const v=$('cam'); if(!v.srcObject) return;
+  const cv=document.createElement('canvas'); cv.width=v.videoWidth||640; cv.height=v.videoHeight||480;
+  cv.getContext('2d').drawImage(v,0,0,cv.width,cv.height); stopCam();
+  msg('pMsg','人脸识别中…',true);
+  try{
+    const j = await postJSON('/api/face_login',{image:cv.toDataURL('image/jpeg',0.85)});
+    msg('pMsg','✓ 欢迎回来，'+j.username+'，正在进入首页…',true);
+    setTimeout(()=> location.href='/', 600);
+  }catch(e){ msg('pMsg','人脸登录失败，请改用姓名+手机号：'+e.message,false); }
+}
+
+/* 初始化:?mode=doctor 直接进医生登录 */
+if(qs.get('mode')==='doctor') showDoctor(); else show('chooseView');
+</script>
+</body>
+</html>

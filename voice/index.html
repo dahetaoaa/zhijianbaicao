@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qwen 语音助手</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: system-ui, "Microsoft YaHei", sans-serif; background: #f5f6fa;
+         height: 100vh; display: flex; flex-direction: column; }
+  header { background: #fff; padding: 10px 20px; border-bottom: 1px solid #e5e7eb;
+           display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  header h1 { font-size: 16px; color: #1f2937; margin-right: auto; }
+  header .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+                background: #22c55e; margin-right: 8px; }
+  .ctl { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #4b5563; }
+  .ctl input[type=text] { border: 1px solid #d1d5db; border-radius: 8px; padding: 5px 9px;
+                          font-size: 13px; width: 210px; font-family: inherit; }
+  .ctl select { border: 1px solid #d1d5db; border-radius: 8px; padding: 5px 6px; font-size: 13px; }
+  header button { border: 1px solid #d1d5db; background: #fff; border-radius: 8px;
+                  padding: 6px 13px; font-size: 13px; cursor: pointer; color: #374151; }
+  header button:hover { background: #f3f4f6; }
+  #chat { flex: 1; overflow-y: auto; padding: 18px; }
+  #chat .wrap { max-width: 880px; margin: 0 auto; }
+  .msg { display: flex; margin-bottom: 13px; }
+  .msg.user { justify-content: flex-end; }
+  .bubble { max-width: 74%; padding: 10px 14px; border-radius: 12px; font-size: 15px;
+            line-height: 1.7; white-space: pre-wrap; word-break: break-word; }
+  .msg.user .bubble { background: #3b82f6; color: #fff; border-bottom-right-radius: 4px; }
+  .msg.bot .bubble { background: #fff; color: #1f2937; border: 1px solid #e5e7eb;
+                     border-bottom-left-radius: 4px; }
+  .bubble.error { background: #fef2f2; color: #dc2626; border-color: #fecaca; }
+  .bubble .tts { display: inline-block; font-size: 12px; color: #6b7280; margin-top: 6px; }
+  .typing span { display: inline-block; width: 6px; height: 6px; margin-right: 3px;
+                 background: #9ca3af; border-radius: 50%; animation: blink 1.2s infinite; }
+  .typing span:nth-child(2) { animation-delay: .2s; }
+  .typing span:nth-child(3) { animation-delay: .4s; }
+  @keyframes blink { 0%,80%,100% { opacity: .25; } 40% { opacity: 1; } }
+  #playbar { display: none; background: #fffbeb; border-top: 1px solid #fde68a;
+             padding: 8px 20px; font-size: 13px; color: #92400e; text-align: center; cursor: pointer; }
+  footer { background: #fff; border-top: 1px solid #e5e7eb; padding: 12px 20px 16px; }
+  footer .wrap { max-width: 880px; margin: 0 auto; }
+  .inputrow { display: flex; gap: 10px; align-items: flex-end; }
+  #mic, #micfile {
+    flex-shrink: 0; width: 42px; height: 42px; border-radius: 50%; border: 1px solid #d1d5db;
+    background: #fff; font-size: 18px; cursor: pointer; line-height: 1;
+  }
+  #mic:hover, #micfile:hover { background: #f3f4f6; }
+  #mic.rec { background: #ef4444; border-color: #ef4444; color: #fff; animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(239,68,68,.6); } 50% { box-shadow: 0 0 0 8px rgba(239,68,68,0); } }
+  #input { flex: 1; resize: none; border: 1px solid #d1d5db; border-radius: 10px;
+           padding: 10px 14px; font-size: 15px; font-family: inherit;
+           height: 42px; max-height: 130px; outline: none; }
+  #input:focus { border-color: #3b82f6; }
+  #send { flex-shrink: 0; height: 42px; padding: 0 20px; border: none; border-radius: 10px;
+          background: #3b82f6; color: #fff; font-size: 15px; cursor: pointer; }
+  #send:disabled { background: #93c5fd; cursor: not-allowed; }
+  #status { font-size: 12px; color: #6b7280; margin-top: 6px; height: 16px; }
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="dot"></span>Qwen 语音助手</h1>
+  <label class="ctl"><input type="checkbox" id="speak" checked> 语音播报</label>
+  <label class="ctl">音色<input type="text" id="voice" value="温柔亲切的年轻女声,语速适中,语气自然"></label>
+  <label class="ctl">语速
+    <select id="speed">
+      <option value="1.0">正常</option>
+      <option value="1.15">稍快</option>
+      <option value="1.3" selected>快</option>
+      <option value="1.5">很快</option>
+      <option value="1.8">极快</option>
+    </select>
+  </label>
+  <label class="ctl">语言
+    <select id="lang">
+      <option value="Chinese" selected>中文</option>
+      <option value="English">English</option>
+      <option value="Japanese">日本語</option>
+      <option value="Korean">한국어</option>
+    </select>
+  </label>
+  <button onclick="clearChat()">清空聊天</button>
+</header>
+
+<div id="chat"><div class="wrap" id="msgs"></div></div>
+<div id="playbar">🔇 浏览器拦截了自动播放,点这里开启声音</div>
+
+<footer>
+  <div class="wrap">
+    <div class="inputrow">
+      <button id="mic" title="点击开始/结束录音" onclick="toggleRecord()">🎤</button>
+      <button id="micfile" title="上传一段音频文件识别" onclick="document.getElementById('audiofile').click()">📁</button>
+      <input type="file" id="audiofile" accept="audio/*" hidden>
+      <textarea id="input" placeholder="输入消息,Enter 发送(Shift+Enter 换行) · 或点麦克风说话 / 上传音频"></textarea>
+      <button id="send" onclick="send()">发送</button>
+    </div>
+    <div id="status"></div>
+  </div>
+</footer>
+
+<script>
+const API = location.protocol.startsWith("http") ? "/chat" : "http://127.0.0.1:8001/chat";
+const msgs = document.getElementById("msgs");
+const input = document.getElementById("input");
+const sendBtn = document.getElementById("send");
+const statusEl = document.getElementById("status");
+const playbar = document.getElementById("playbar");
+let history = [];
+let busy = false;
+
+// ---------- 音频播放队列 ----------
+const audioQ = [];
+let playing = false;
+let needGesture = false;
+
+function b64ToBlob(b64, type) {
+  const bin = atob(b64);
+  const arr = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  return new Blob([arr], { type });
+}
+function enqueueAudio(b64) {
+  audioQ.push(URL.createObjectURL(b64ToBlob(b64, "audio/wav")));
+  if (!playing) playNext();
+}
+
+// 多实例并行合成时,音频可能乱序到达 —— 按 seq 序号排队,凑齐顺序再播
+let segBuf = {};      // seq -> blob url
+let nextSeg = 1;      // 下一段该播的序号
+function offerSegment(seq, b64) {
+  segBuf[seq] = URL.createObjectURL(b64ToBlob(b64, "audio/wav"));
+  while (segBuf[nextSeg]) {
+    enqueueAudio2(segBuf[nextSeg]);
+    delete segBuf[nextSeg];
+    nextSeg++;
+  }
+}
+function enqueueAudio2(url) {
+  audioQ.push(url);
+  if (!playing) playNext();
+}
+function resetSegments() { segBuf = {}; nextSeg = 1; }
+function playNext() {
+  if (!audioQ.length) { playing = false; setStatus(""); return; }
+  playing = true;
+  const url = audioQ.shift();
+  const audio = new Audio(url);
+  audio.onended = () => { URL.revokeObjectURL(url); playNext(); };
+  audio.onerror = () => { URL.revokeObjectURL(url); playNext(); };
+  audio.play().then(() => {
+    if (needGesture) { needGesture = false; playbar.style.display = "none"; }
+  }).catch(() => {
+    needGesture = true; playing = false;
+    playbar.style.display = "block";     // 需要用户点一下
+    audioQ.unshift(url);
+  });
+}
+playbar.onclick = () => { playbar.style.display = "none"; needGesture = false; if (!playing) playNext(); };
+
+function setStatus(s) { statusEl.textContent = s; }
+
+// ---------- 麦克风录音 → 识别 → 发送 ----------
+const micBtn = document.getElementById("mic");
+let recording = false, recCtx = null, recStream = null, recNode = null, recChunks = [];
+
+async function toggleRecord() {
+  if (busy) return;
+  if (recording) { stopRecord(); return; }
+  try {
+    recStream = await navigator.mediaDevices.getUserMedia({
+      audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true }
+    });
+  } catch (e) {
+    const msg = e.message || e.name || "";
+    if (e.name === "NotAllowedError" || /denied|not allowed/i.test(msg)) {
+      setStatus("⚠️ 浏览器拒绝了麦克风:点地址栏左侧的🔒/⚙图标 → 麦克风 → 改成「允许」,然后刷新页面;或改用 📁 上传音频");
+    } else if (e.name === "NotFoundError") {
+      setStatus("⚠️ 没检测到麦克风设备,请检查麦克风是否插好/启用");
+    } else if (e.name === "NotReadableError") {
+      setStatus("⚠️ 麦克风被其他程序占用(如会议软件),关掉它再试");
+    } else {
+      setStatus("无法访问麦克风:" + msg);
+    }
+    return;
+  }
+  recCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (recCtx.state === "suspended") await recCtx.resume();
+  const src = recCtx.createMediaStreamSource(recStream);
+  recNode = recCtx.createScriptProcessor(4096, 1, 1);
+  const mute = recCtx.createGain();
+  mute.gain.value = 0;                       // 别把麦克风声音放出来(防啸叫)
+  recChunks = [];
+  recNode.onaudioprocess = e => recChunks.push(new Float32Array(e.inputBuffer.getChannelData(0)));
+  src.connect(recNode); recNode.connect(mute); mute.connect(recCtx.destination);
+  recording = true;
+  micBtn.classList.add("rec"); micBtn.textContent = "■";
+  setStatus("🎤 正在录音,说完再点一次按钮结束");
+}
+
+function encodeWav(chunks, sampleRate) {
+  const len = chunks.reduce((a, c) => a + c.length, 0);
+  const buf = new ArrayBuffer(44 + len * 2), v = new DataView(buf);
+  const ws = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  ws(0, "RIFF"); v.setUint32(4, 36 + len * 2, true); ws(8, "WAVE"); ws(12, "fmt ");
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, sampleRate, true); v.setUint32(28, sampleRate * 2, true);
+  v.setUint16(32, 2, true); v.setUint16(34, 16, true); ws(36, "data");
+  v.setUint32(40, len * 2, true);
+  let off = 44;
+  for (const c of chunks) {
+    for (let i = 0; i < c.length; i++) {
+      const s = Math.max(-1, Math.min(1, c[i]));
+      v.setInt16(off, s < 0 ? s * 0x8000 : s * 0x7FFF, true); off += 2;
+    }
+  }
+  return new Blob([v], { type: "audio/wav" });
+}
+
+async function stopRecord() {
+  recording = false;
+  micBtn.classList.remove("rec"); micBtn.textContent = "🎤";
+  const sr = recCtx.sampleRate;
+  try { recNode.disconnect(); recCtx.close(); } catch (e) {}
+  recStream.getTracks().forEach(t => t.stop());
+  const blob = encodeWav(recChunks, sr);
+  recChunks = [];
+  if (blob.size < 4000) { setStatus("录音太短,请重试"); return; }
+  await transcribeAndSend(blob);
+}
+
+document.getElementById("audiofile").onchange = e => {
+  const f = e.target.files[0];
+  e.target.value = "";
+  if (!f) return;
+  if (busy) return;
+  setStatus("已选择:" + f.name);
+  transcribeAndSend(f);          // 直接把文件当二进制发给 /stt
+};
+
+async function transcribeAndSend(blob) {
+  setStatus("🔎 正在识别语音...");
+  try {
+    const res = await fetch("/stt", {
+      method: "POST", headers: { "Content-Type": "audio/wav" }, body: blob
+    });
+    const j = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(j.detail || ("识别失败 " + res.status));
+    const text = (j.text || "").trim();
+    if (!text) {
+      const peak = (j.peak !== undefined) ? j.peak : "?";
+      let hint = "";
+      if (typeof peak === "number") {
+        if (peak < 0.02) hint = "——录到的声音几乎是静音,请检查浏览器用的是哪个麦克风(点地址栏图标→麦克风→换设备),或系统音量/麦克风是否静音";
+        else hint = "——有声音但没识别出内容(这个模型只认英语和法语,说中文识别不了)";
+      }
+      setStatus(`没听清(${j.duration || "?"}秒, 峰值音量 ${peak})` + hint);
+      return;
+    }
+    setStatus(`识别: ${text}`);
+    input.value = text;
+    send();                                  // 复用 文字 -> 大模型 -> 语音 流程
+  } catch (e) {
+    setStatus("识别出错:" + e.message);
+  }
+}
+
+// ---------- 界面 ----------
+input.addEventListener("keydown", e => {
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); }
+});
+input.addEventListener("input", () => {
+  input.style.height = "42px";
+  input.style.height = Math.min(input.scrollHeight, 130) + "px";
+});
+function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+function stripMdChars(s) {  // 显示用的轻度清洗
+  return s.replace(/\*\*/g, "").replace(/`/g, "").replace(/^#{1,6}\s*/gm, "");
+}
+function scrollDown() { msgs.parentElement.scrollTop = msgs.parentElement.scrollHeight; }
+function addBubble(html, who) {
+  const div = document.createElement("div");
+  div.className = "msg " + who;
+  div.innerHTML = '<div class="bubble">' + html + "</div>";
+  msgs.appendChild(div); scrollDown();
+  return div;
+}
+function clearChat() {
+  history = []; msgs.innerHTML = "";
+  audioQ.length = 0; playing = false;
+  resetSegments();
+  setStatus("");
+}
+
+// ---------- 发送 ----------
+async function send() {
+  const text = input.value.trim();
+  if (!text || busy) return;
+  busy = true; sendBtn.disabled = true;
+
+  addBubble(esc(text), "user");
+  input.value = ""; input.style.height = "42px";
+
+  const payload = {
+    message: text,
+    history: history,
+    speak: document.getElementById("speak").checked,
+    speed: parseFloat(document.getElementById("speed").value) || 0,
+    voice: document.getElementById("voice").value.trim(),
+    language: document.getElementById("lang").value,
+    max_tokens: 512
+  };
+
+  const typing = addBubble('<span class="typing"><span></span><span></span><span></span></span>', "bot");
+  let bubble = null, full = "", audioCount = 0;
+  resetSegments();
+  setStatus("思考中...");
+
+  try {
+    const res = await fetch(API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) {
+      const d = await res.json().catch(() => null);
+      throw new Error((d && d.detail) || ("请求失败 " + res.status));
+    }
+
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let buf = "";
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buf += decoder.decode(value, { stream: true });
+
+      let idx;
+      while ((idx = buf.indexOf("\n\n")) >= 0) {
+        const frame = buf.slice(0, idx); buf = buf.slice(idx + 2);
+        let ev = "message", data = "";
+        for (const line of frame.split("\n")) {
+          if (line.startsWith("event:")) ev = line.slice(6).trim();
+          else if (line.startsWith("data:")) data += line.slice(5).trim();
+        }
+        if (!data) continue;
+        let obj = {};
+        try { obj = JSON.parse(data); } catch (e) { continue; }
+
+        if (ev === "text") {
+          if (!bubble) { typing.remove(); bubble = addBubble("", "bot").querySelector(".bubble"); }
+          full += obj.delta;
+          bubble.textContent = stripMdChars(full);
+          scrollDown();
+          if (payload.speak && audioCount === 0) setStatus("文字已出,语音正在合成中(第一段约 3~10 秒)...");
+        } else if (ev === "audio") {
+          audioCount++;
+          offerSegment(obj.seq, obj.wav);        // 按序号排队,凑齐顺序自动播放
+          const inst = obj.worker ? ` · 实例${obj.worker}` : "";
+          setStatus(`🔊 已合成 ${audioCount} 段(本段 ${obj.cost}s${inst}),按顺序播放中`);
+        } else if (ev === "notice") {
+          setStatus("⚠️ " + obj.message);
+        }
+      }
+    }
+
+    if (!bubble) {
+      typing.remove();
+      full = full || "(模型没有返回内容)";
+      addBubble(esc(full), "bot");
+    }
+    history.push({ role: "user", content: text });
+    history.push({ role: "assistant", content: full });
+    if (audioCount === 0) setStatus(payload.speak ? "回答完成(无语音)" : "回答完成");
+    else setStatus(`回答完成 · 共 ${audioCount} 段语音`);
+  } catch (err) {
+    if (typing.isConnected) typing.remove();
+    const d = addBubble("出错了:" + err.message + "<br><br>请确认服务已启动(python app.py)", "bot");
+    d.querySelector(".bubble").className = "bubble error";
+    setStatus("");
+  }
+  busy = false; sendBtn.disabled = false;
+  input.focus();
+}
+</script>
+</body>
+</html>

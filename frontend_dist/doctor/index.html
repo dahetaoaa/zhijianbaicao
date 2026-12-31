@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>医生工作台 · AI 问诊患者</title>
+<style>
+  :root{
+    --ink:#1f423a; --line:#d9d0c0; --card:#fffdf8; --bg:#f4f1e8;
+    --muted:#6b7a72; --gold:#b08d3e; --green:#2f5d50; --soft:#eef3f0;
+    --danger:#b3402a; --ok:#2e7d5b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+       background:var(--bg);color:var(--ink)}
+  header{background:var(--green);color:#fff;padding:14px 22px;display:flex;
+         align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
+  header h1{font-size:18px;margin:0;font-weight:600}
+  header .sub{font-size:12px;opacity:.85}
+  main{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+        padding:18px 20px;box-shadow:0 4px 18px rgba(31,66,58,.06);margin-bottom:16px}
+  h2{font-size:16px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+  h2 .tag{font-size:11px;font-weight:500;padding:2px 8px;border-radius:99px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{color:var(--muted);font-weight:500;text-align:left;padding:8px 10px;
+     border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:10px;border-bottom:1px solid #eee9dd;vertical-align:top}
+  tr.row{cursor:pointer;transition:background .15s}
+  tr.row:hover{background:var(--soft)}
+  .pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;white-space:nowrap}
+  .pill.wait{background:#f6ecd8;color:#8a6d1f}
+  .pill.done{background:#e2f0e9;color:var(--ok)}
+  .btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 14px;
+       font-size:13px;cursor:pointer;color:var(--ink)}
+  .btn:hover{background:var(--soft)}
+  .btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+  .btn.primary:hover{background:#285045}
+  .btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+  .kv{background:var(--soft);border-radius:9px;padding:8px 12px;font-size:13px}
+  .kv b{display:block;color:var(--muted);font-weight:500;font-size:11px;margin-bottom:2px}
+  label{font-size:13px;color:var(--muted);display:block;margin:10px 0 4px}
+  input[type=text],select,textarea{width:100%;border:1px solid var(--line);border-radius:8px;
+       padding:7px 10px;font-size:14px;background:#fff;color:var(--ink);font-family:inherit}
+  textarea{resize:vertical;min-height:56px}
+  .herb-row{display:grid;grid-template-columns:1.4fr .8fr .7fr 1.4fr 34px;gap:8px;margin-bottom:8px}
+  .herb-row input{padding:6px 8px;font-size:13px}
+  .del{border:none;background:#f3e3de;color:var(--danger);border-radius:7px;cursor:pointer;font-size:15px}
+  .note{font-size:12px;color:var(--muted)}
+  .back{cursor:pointer;color:var(--green);font-size:13px;display:inline-block;margin-bottom:10px}
+  .rx-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .empty{text-align:center;color:var(--muted);padding:40px 0;font-size:14px}
+  .spin{display:inline-block;width:14px;height:14px;border:2px solid #fff6;
+        border-top-color:#fff;border-radius:50%;animation:r .8s linear infinite;vertical-align:-2px}
+  @keyframes r{to{transform:rotate(360deg)}}
+  .conversation{max-height:260px;overflow:auto;border:1px solid var(--line);
+                border-radius:9px;padding:10px;font-size:13px;background:#fff}
+  .conversation .p{color:#3d5a50;margin:4px 0}
+  .conversation .d{color:var(--ink);margin:4px 0;text-align:right}
+  .ok-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:26px;background:var(--ok);
+            color:#fff;padding:10px 22px;border-radius:99px;font-size:14px;display:none;
+            box-shadow:0 6px 20px rgba(0,0,0,.2)}
+  .warn{background:#fdf6e3;border:1px solid #e8d9a8;color:#7a5c14;border-radius:9px;
+        padding:8px 12px;font-size:12px;margin-top:10px}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>医生工作台</h1>
+    <div class="sub" id="docSub">孙医生 · 综合科 8 室 · AI 问诊复核与开药</div>
+  </div>
+  <div style="display:flex;gap:8px">
+    <button class="btn" style="background:transparent;color:#fff;border-color:#ffffff55" onclick="loadList()">刷新</button>
+    <button class="btn" style="background:transparent;color:#fff;border-color:#ffffff55" onclick="logout()">退出登录</button>
+  </div>
+</header>
+<main>
+
+  <!-- ============ 患者列表 ============ -->
+  <section id="listView">
+    <div class="card">
+      <h2>🩺 AI 问诊患者 <span class="tag" id="countTag" style="background:var(--soft);color:var(--muted)"></span></h2>
+      <div id="listBox"><div class="empty">加载中…</div></div>
+    </div>
+  </section>
+
+  <!-- ============ 详情 + 开药 ============ -->
+  <section id="detailView" style="display:none">
+    <span class="back" onclick="showList()">← 返回患者列表</span>
+
+    <div class="card">
+      <h2>👤 患者信息 <span id="statusPill" class="pill wait"></span></h2>
+      <div class="grid" id="patientInfo"></div>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <div class="kv" style="flex:1;min-width:240px"><b>主诉</b><span id="complaint"></span></div>
+        <button class="btn" onclick="copyPatientLink()" title="患者打开这个链接即可查看药方并核验">🔗 复制患者药方链接</button>
+        <button class="btn" style="color:var(--danger);border-color:#e0bdb4" onclick="deletePatient()" title="删除这条问诊记录">🗑 删除记录</button>
+      </div>
+    </div>
+
+    <div class="card" id="matchCard" style="display:none">
+      <h2>🏥 接诊科室（自动匹配）</h2>
+      <div class="grid" id="matchInfo"></div>
+    </div>
+
+    <div class="card">
+      <h2>📋 AI 辨证结论</h2>
+      <div class="grid" id="diagInfo"></div>
+      <div style="margin-top:10px" class="kv"><b>辨证分析</b><span id="analysis"></span></div>
+      <label>症状要点</label>
+      <div id="findings" class="note"></div>
+      <label>生活建议(AI)</label>
+      <div id="advice" class="note"></div>
+      <details style="margin-top:10px">
+        <summary class="note" style="cursor:pointer">查看问诊对话记录</summary>
+        <div class="conversation" id="conversation" style="margin-top:8px"></div>
+      </details>
+    </div>
+
+    <div class="card">
+      <div class="rx-head">
+        <h2>💊 AI 参考处方 <span id="aiRxName" class="tag" style="background:var(--soft);color:var(--muted)"></span></h2>
+        <div>
+          <button class="btn" onclick="adoptRx('沿用')">✅ 沿用 AI 处方</button>
+          <button class="btn gold" onclick="adoptRx('调整')">✏️ 在此基础上调整</button>
+        </div>
+      </div>
+      <div id="aiRxBox"></div>
+    </div>
+
+    <div class="card" id="editorCard">
+      <h2>🧾 医生开药</h2>
+      <div class="warn">医生确认后的处方会同步到患者端「我的药方」，患者凭它抓药并进行药方核验。</div>
+      <div class="grid">
+        <div><label>医生签名</label><input type="text" id="doctorName" placeholder="例如：王医生"></div>
+        <div><label>处理方式</label><select id="action"><option value="调整">调整处方</option><option value="沿用">沿用 AI 处方</option></select></div>
+      </div>
+      <div class="grid">
+        <div><label>方剂名</label><input type="text" id="rxName" placeholder="如 归脾汤加减"></div>
+        <div><label>治法</label><input type="text" id="rxPrinciple" placeholder="如 益气养血"></div>
+      </div>
+      <div class="grid">
+        <div><label>用法</label><input type="text" id="rxUsage" placeholder="如 每日一剂，水煎两次分服"></div>
+        <div><label>疗程</label><input type="text" id="rxCourse" placeholder="如 7 天"></div>
+      </div>
+      <label>药材（每味一行：药名 / 剂量 / 君臣佐使 / 备注）</label>
+      <div id="herbRows"></div>
+      <button class="btn" onclick="addHerbRow()">＋ 添加药材</button>
+      <label>注意事项</label>
+      <textarea id="rxCautions" placeholder="忌生冷油腻…（每条一行）"></textarea>
+      <label>医生备注</label>
+      <textarea id="doctorNote" placeholder="给患者的补充说明（可选）"></textarea>
+      <div class="actions">
+        <button class="btn primary" id="submitBtn" onclick="submitRx()">提交处方</button>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="ok-toast" id="toast"></div>
+
+<script>
+const API = '/api/ai_doctor';
+let CURRENT = null;          // 当前选中的会诊记录
+let HERBS = [];              // 编辑器里的药材行
+
+const $ = id => document.getElementById(id);
+const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+async function fetchJSON(url, opt){
+  const r = await fetch(url, opt);
+  const j = await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(j.detail || ('HTTP '+r.status));
+  return j;
+}
+
+function toast(msg, ok=true){
+  const t = $('toast');
+  t.textContent = msg;
+  t.style.background = ok ? 'var(--ok)' : 'var(--danger)';
+  t.style.display = 'block';
+  setTimeout(()=> t.style.display='none', 2200);
+}
+
+/* ---------------- 列表 ---------------- */
+async function loadList(){
+  $('listBox').innerHTML = '<div class="empty">加载中…</div>';
+  try{
+    const j = await fetchJSON(`${API}/doctor/patients`);
+    const rows = j.patients || [];
+    $('countTag').textContent = `共 ${rows.length} 位`;
+    if(!rows.length){ $('listBox').innerHTML = '<div class="empty">暂无 AI 问诊记录<br><span class="note">患者完成语音问诊后会自动出现在这里</span></div>'; return; }
+    $('listBox').innerHTML = `<table>
+      <thead><tr><th>#</th><th>患者</th><th>年龄/性别</th><th>主诉</th><th>AI 辨证</th>
+      <th>药方</th><th>状态</th><th>时间</th><th></th></tr></thead><tbody>
+      ${rows.map(r=>`<tr class="row" onclick="openDetail(${r.id})">
+        <td>${r.id}</td>
+        <td><b>${esc(r.patient_name)}</b></td>
+        <td>${esc(r.age||'-')} / ${esc(r.gender||'-')}</td>
+        <td style="max-width:220px">${esc((r.main_complaint||'').slice(0,26))}</td>
+        <td>${esc(r.disease||'-')}<div class="note">${esc(r.syndrome||'')}</div></td>
+        <td>${r.formula_name? esc(r.formula_name)+'<div class="note">'+r.herb_count+' 味</div>':'-'}</td>
+        <td><span class="pill ${r.status==='已开药'?'done':'wait'}">${esc(r.status)}</span></td>
+        <td class="note">${esc((r.created_at||'').replace('T',' ').slice(0,16))}</td>
+        <td><button class="del" style="width:28px;height:28px" title="删除这条记录"
+             onclick="event.stopPropagation();deletePatient(${r.id},'${esc(r.patient_name)}')">×</button></td>
+      </tr>`).join('')}</tbody></table>`;
+  }catch(e){ $('listBox').innerHTML = `<div class="empty">加载失败：${esc(e.message)}</div>`; }
+}
+
+/* ---------------- 详情 ---------------- */
+async function openDetail(id){
+  try{
+    const j = await fetchJSON(`${API}/doctor/consultation/${id}`);
+    CURRENT = j.consultation;
+    renderDetail();
+    showList(false);
+  }catch(e){ toast('打开失败：'+e.message, false); }
+}
+
+function renderDetail(){
+  const c = CURRENT, rep = c.report || {}, diag = rep.diagnosis || {};
+  $('statusPill').textContent = c.status;
+  $('statusPill').className = 'pill ' + (c.status==='已开药'?'done':'wait');
+  $('patientInfo').innerHTML = [
+    ['姓名', c.patient_name], ['性别', c.gender||'-'], ['年龄', c.age||'-'], ['职业', c.occupation||'-'],
+    ['问诊时间', (c.created_at||'').replace('T',' ').slice(0,16)],
+    ['医生', c.doctor_name || '（待开药）'],
+  ].map(([k,v])=>`<div class="kv"><b>${k}</b>${esc(v)}</div>`).join('');
+  $('complaint').textContent = c.main_complaint || '（无）';
+
+  // 自动匹配科室医生(剧本:综合科8室 孙医生)
+  loadMatch(c.session_id);
+
+  $('diagInfo').innerHTML = [
+    ['病名', diag.disease||'-'], ['证型', diag.syndrome||'-'],
+    ['把握度', diag.confidence? Math.round(diag.confidence*100)+'%':'-'],
+    ['模 板', (rep.template_name || (CURRENT.session_id?'':'')) || '—'],
+  ].slice(0,3).map(([k,v])=>`<div class="kv"><b>${k}</b>${esc(v)}</div>`).join('');
+  $('analysis').textContent = diag.analysis || '（无）';
+  $('findings').innerHTML = (rep.findings||[]).map(f=>'• '+esc(f)).join('<br>') || '（无）';
+  $('advice').innerHTML = (rep.doctor_advice||[]).map(f=>'• '+esc(f)).join('<br>') || '（无）';
+  $('conversation').innerHTML = (rep.conversation||[]).map(m=>
+      `<div class="${m.role==='patient'?'p':'d'}">${m.role==='patient'?'患者':'AI'}：${esc(m.content)}</div>`).join('') || '（无）';
+
+  // AI 处方
+  const ai = c.ai_rx;
+  $('aiRxName').textContent = ai ? `${ai.formula_name||'AI 处方'} · ${ (ai.items||[]).length } 味` : '未生成';
+  $('aiRxBox').innerHTML = ai ? rxTable(ai) : '<div class="empty">本次问诊未生成处方</div>';
+
+  // 医生已开的处方 -> 预填
+  const pre = c.doctor_rx;
+  if(pre){ adoptRxObj(pre, c.doctor_action||'调整'); $('doctorNote').value = c.doctor_note||''; }
+  else { resetEditor(ai); }
+  $('doctorName').value = c.doctor_name || '';
+}
+
+function rxTable(rx){
+  const items = rx.items||[];
+  return `<table><thead><tr><th>药材</th><th>用量</th><th>角色</th><th>备注</th></tr></thead>
+    <tbody>${items.map(i=>`<tr><td><b>${esc(i.herb)}</b></td><td>${esc(i.dose||'')}</td>
+      <td>${esc(i.role||'')}</td><td class="note">${esc(i.note||'')}</td></tr>`).join('')}</tbody></table>
+    <div class="grid" style="margin-top:10px">
+      <div class="kv"><b>治法</b>${esc(rx.principle||'-')}</div>
+      <div class="kv"><b>用法</b>${esc(rx.usage||'-')}</div>
+      <div class="kv"><b>疗程</b>${esc(rx.course||'-')}</div>
+    </div>
+    ${ (rx.cautions&&rx.cautions.length) ? `<div class="note" style="margin-top:8px">注意：${rx.cautions.map(esc).join('；')}</div>`:'' }`;
+}
+
+/* ---------------- 开药编辑器 ---------------- */
+function resetEditor(ai){
+  $('action').value = '调整';
+  $('rxName').value = (ai&&ai.formula_name)||'';
+  $('rxPrinciple').value = (ai&&ai.principle)||'';
+  $('rxUsage').value = (ai&&ai.usage)||'';
+  $('rxCourse').value = (ai&&ai.course)||'';
+  $('rxCautions').value = ((ai&&ai.cautions)||[]).join('\n');
+  $('doctorNote').value = '';
+  HERBS = (ai&&ai.items||[]).map(i=>({herb:i.herb||'',dose:i.dose||'',role:i.role||'',note:i.note||''}));
+  if(!HERBS.length) HERBS = [{herb:'',dose:'',role:'',note:''}];
+  renderHerbRows();
+}
+
+function adoptRx(action){
+  const src = CURRENT.doctor_rx || CURRENT.ai_rx;
+  if(!src){ toast('没有可沿用的 AI 处方', false); return; }
+  adoptRxObj(src, action);
+}
+
+function adoptRxObj(src, action){
+  $('action').value = action;
+  $('rxName').value = src.formula_name||'';
+  $('rxPrinciple').value = src.principle||'';
+  $('rxUsage').value = src.usage||'';
+  $('rxCourse').value = src.course||'';
+  $('rxCautions').value = (src.cautions||[]).join('\n');
+  HERBS = (src.items||[]).map(i=>({herb:i.herb||'',dose:i.dose||'',role:i.role||'',note:i.note||''}));
+  if(!HERBS.length) HERBS = [{herb:'',dose:'',role:'',note:''}];
+  renderHerbRows();
+}
+
+function renderHerbRows(){
+  $('herbRows').innerHTML = HERBS.map((h,i)=>`
+    <div class="herb-row">
+      <input type="text" placeholder="药名" value="${esc(h.herb)}" oninput="HERBS[${i}].herb=this.value">
+      <input type="text" placeholder="10g" value="${esc(h.dose)}" oninput="HERBS[${i}].dose=this.value">
+      <input type="text" placeholder="君" value="${esc(h.role)}" oninput="HERBS[${i}].role=this.value">
+      <input type="text" placeholder="备注" value="${esc(h.note)}" oninput="HERBS[${i}].note=this.value">
+      <button class="del" title="删除" onclick="HERBS.splice(${i},1);renderHerbRows()">×</button>
+    </div>`).join('');
+}
+
+function addHerbRow(){ HERBS.push({herb:'',dose:'',role:'',note:''}); renderHerbRows(); }
+
+async function submitRx(){
+  if(!CURRENT) return;
+  const items = HERBS.filter(h=>h.herb.trim());
+  if(!items.length){ toast('请至少填写一味药材', false); return; }
+  const btn = $('submitBtn'); btn.disabled = true; btn.innerHTML = '<span class="spin"></span> 提交中…';
+  try{
+    const body = {
+      consultation_id: CURRENT.id,
+      doctor_name: $('doctorName').value.trim() || '医生',
+      action: $('action').value,
+      note: $('doctorNote').value.trim(),
+      prescription: {
+        formula_name: $('rxName').value.trim(),
+        principle: $('rxPrinciple').value.trim(),
+        usage: $('rxUsage').value.trim(),
+        course: $('rxCourse').value.trim(),
+        cautions: $('rxCautions').value.split('\n').map(x=>x.trim()).filter(Boolean),
+        items,
+      },
+    };
+    const j = await fetchJSON(`${API}/doctor/prescribe`, {
+      method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+    CURRENT = j.consultation;
+    renderDetail();
+    toast('处方已提交，患者端可见 💊');
+  }catch(e){ toast('提交失败：'+e.message, false); }
+  finally{ btn.disabled = false; btn.textContent = '提交处方'; }
+}
+
+function showList(show=true){
+  $('listView').style.display = show?'':'none';
+  $('detailView').style.display = show?'none':'';
+  if(show) loadList();
+}
+
+/* 自动匹配科室医生:后端按剧本一律返回「综合科8室 孙医生」 */
+async function loadMatch(sessionId){
+  const card = $('matchCard');
+  try{
+    const j = await fetchJSON(`${API}/match_doctor?session_id=${encodeURIComponent(sessionId||'')}`);
+    const doc = j.doctor || {};
+    card.style.display = '';
+    $('matchInfo').innerHTML = [
+      ['科室', doc.department||'综合科'], ['诊室', doc.room||'8室'],
+      ['接诊医生', doc.name||'孙医生'], ['职称', doc.title||'主治中医师'],
+    ].map(([k,v])=>`<div class="kv"><b>${k}</b>${esc(v)}</div>`).join('')
+      + `<div class="kv" style="grid-column:1/-1"><b>匹配说明</b>${esc(j.reason||'')}</div>`;
+  }catch(e){ card.style.display='none'; }
+}
+
+/* 退出登录:清掉医生标记 + 清大项目会话,回到普通(患者)界面 */
+function logout(){
+  if(!confirm('确定退出登录吗？退出后将返回普通用户界面。')) return;
+  try{ localStorage.removeItem('zjbc_doctor'); }catch(e){}
+  fetch('/api/auth/logout', {method:'POST'}).catch(function(){}).then(function(){
+    location.href = '/';
+  });
+}
+
+/* 删除患者问诊记录(详情页不传参;列表行传 id/姓名) */
+async function deletePatient(id, name){
+  const cid = id || (CURRENT && CURRENT.id);
+  const who = name || (CURRENT && CURRENT.patient_name) || '';
+  if(!cid) return;
+  if(!confirm('确定删除患者「' + who + '」的问诊记录吗？\n删除后不可恢复:报告与药方会一并删除。')) return;
+  try{
+    await fetchJSON(`${API}/doctor/consultation/${cid}`, {method:'DELETE'});
+    toast('已删除该患者记录 🗑');
+    if(CURRENT && CURRENT.id === cid){ CURRENT = null; showList(true); }
+    else { loadList(); }
+  }catch(e){ toast('删除失败：'+e.message, false); }
+}
+
+function copyPatientLink(){  if(!CURRENT) return;
+  const url = `${location.origin}/rx/?sid=${encodeURIComponent(CURRENT.session_id)}`;
+  const done = ()=> toast('患者链接已复制，发给患者即可查看药方 🔗');
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(done).catch(()=>fallback());
+  } else fallback();
+  function fallback(){
+    const ta = document.createElement('textarea');
+    ta.value = url; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); done(); }catch(e){ prompt('请手动复制：', url); }
+    ta.remove();
+  }
+}
+
+loadList();
+</script>
+</body>
+</html>

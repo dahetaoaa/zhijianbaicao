@@ -1,0 +1,423 @@
+class_id,status,std_name,chinese_name,ori_name,merged_folder,img_count
+0,0,Abrus precatorius L.,相思子,相思子,Abrus_precatorius_L,75
+1,0,Abrus pulchellus subsp. cantoniensis (Hance) Verdc.,广州相思子,鸡骨草,Abrus_pulchellus_subsp._cantoniensis_Hance_Verdc,88
+2,0,Acalypha australis L.,铁苋菜,铁苋,Acalypha_australis_L,19
+3,0,Achyranthes aspera L.,土牛膝,土牛膝,Achyranthes_aspera_L,68
+4,0,Achyranthes bidentata Blume,牛膝,牛膝,Achyranthes_bidentata_Blume,33
+5,0,Aconitum brachypodum Diels,短柄乌头,雪上一枝蒿,Aconitum_brachypodum_Diels,72
+6,0,Aconitum carmichaelii Debeaux,乌头,川乌,Aconitum_carmichaelii_Debeaux,100
+7,0,Aconitum vilmorinianum Kom.,黄草乌,草乌,Aconitum_vilmorinianum_Kom,73
+8,0,Acorus calamus L.,菖蒲,藏菖蒲,Acorus_calamus_L,95
+9,0,Actinidia chinensis Planch.,中华猕猴桃,猕猴桃,Actinidia_chinensis_Planch,223
+10,0,Adenophora trachelioides Maxim.,荠苨,荠苨,Adenophora_trachelioides_Maxim,36
+11,0,Aesculus chinensis Bunge,七叶树,娑罗子,Aesculus_chinensis_Bunge,49
+12,0,Agave sisalana Perr. ex Engelm.,剑麻,剑麻,Agave_sisalana_Perr._ex_Engelm,112
+13,0,Agrimonia pilosa Ledeb.,龙牙草,仙鹤草,Agrimonia_pilosa_Ledeb,115
+14,0,Ajuga ciliata Bunge,筋骨草,筋骨草,Ajuga_ciliata_Bunge,101
+15,0,Akebia quinata (Houtt.) Decne.,木通,预知子,Akebia_quinata_Houtt._Decne,39
+16,0,Albizia julibrissin Durazz.,合欢,"合欢,合欢花",Albizia_julibrissin_Durazz,192
+17,0,Alisma plantago-aquatica L.,泽泻,泽泻,Alisma_plantago-aquatica_L,63
+18,0,Alkekengi officinarum Moench,酸浆,锦灯笼,Alkekengi_officinarum_Moench,70
+19,0,Allium macrostemon Bunge,薤白,薤白,Allium_macrostemon_Bunge,65
+20,0,Allium tuberosum Rottler ex Spreng.,韭,韭菜子,Allium_tuberosum_Rottler_ex_Spreng,109
+21,0,Alocasia cucullata (Lour.) Schott,尖尾芋,卜芥,Alocasia_cucullata_Lour._Schott,19
+22,0,Aloe vera (L.) Burm. f.,芦荟,芦荟,Aloe_vera_L._Burm._f,105
+23,0,Alpinia oxyphylla Miq.,益智,益智仁,Alpinia_oxyphylla_Miq,88
+24,0,Amaranthus spinosus L.,刺苋,刺苋菜,Amaranthus_spinosus_L,42
+25,0,Ampelopsis japonica (Thunb.) Makino,白蔹,白蔹,Ampelopsis_japonica_Thunb._Makino,21
+26,0,Andrographis paniculata (Burm. f.) Wall. ex Nees,穿心莲,穿心莲,Andrographis_paniculata_Burm._f._Wall._ex_Nees,77
+27,0,Anemarrhena asphodeloides Bunge,知母,知母,Anemarrhena_asphodeloides_Bunge,39
+28,0,Anthriscus sylvestris (L.) Hoffm.,峨参,峨参,Anthriscus_sylvestris_L._Hoffm,46
+29,0,Apocynum venetum L.,罗布麻,罗布麻叶,Apocynum_venetum_L,92
+30,0,Aquilaria sinensis (Lour.) Spreng.,土沉香,沉香,Aquilaria_sinensis_Lour._Spreng,45
+31,0,Aralia elata (Miq.) Seem.,楤木,楤木根,Aralia_elata_Miq._Seem,42
+32,0,Ardisia crenata Sims,朱砂根,朱砂根,Ardisia_crenata_Sims,38
+33,0,Ardisia gigantifolia Stapf,走马胎,走马胎,Ardisia_gigantifolia_Stapf,49
+34,0,Ardisia japonica (Thunb.) Blume,紫金牛,紫金牛,Ardisia_japonica_Thunb._Blume,53
+35,0,Areca catechu L.,槟榔,大腹皮,Areca_catechu_L,90
+36,0,Arisaema heterophyllum Blume,天南星,天南星,Arisaema_heterophyllum_Blume,76
+37,0,Aristolochia debilis Siebold & Zucc.,马兜铃,马兜铃,Aristolochia_debilis_Siebold_&_Zucc,115
+38,0,Artemisia anomala S. Moore,奇蒿,刘寄奴,Artemisia_anomala_S._Moore,56
+39,0,Artemisia argyi H. Lév. & Vaniot,艾,艾叶,Artemisia_argyi_H._Lév._&_Vaniot,91
+40,0,Artemisia capillaris Thunb.,茵陈蒿,茵陈,Artemisia_capillaris_Thunb,113
+41,0,Artemisia caruifolia Buch.-Ham. ex Roxb.,青蒿,青蒿,Artemisia_caruifolia_Buch.-Ham._ex_Roxb,80
+42,0,Aster indicus L.,马兰,马兰,Aster_indicus_L,70
+43,0,Aster tataricus L. f.,紫菀,紫菀,Aster_tataricus_L._f,114
+44,0,Astragalus membranaceus (Fisch.) Bunge,黄芪,黄芪,Astragalus_membranaceus_Fisch._Bunge,100
+45,0,Atractylodes macrocephala Koidz.,白术,白术,Atractylodes_macrocephala_Koidz,56
+46,0,Bassia scoparia (L.) A. J. Scott,地肤,地肤子,Bassia_scoparia_L._A._J._Scott,95
+47,0,Belamcanda chinensis (L.) Redouté,射干,射干,Belamcanda_chinensis_L._Redouté,55
+48,0,Benincasa hispida (Thunb.) Cogn.,冬瓜,冬瓜皮,Benincasa_hispida_Thunb._Cogn,91
+49,0,Berberis julianae C. K. Schneid.,豪猪刺,三棵针,Berberis_julianae_C._K._Schneid,36
+50,0,Berchemia lineata (L.) DC.,铁包金,铁包金,Berchemia_lineata_L._DC,100
+51,0,Biancaea sappan (L.) Tod.,苏木,苏木,Biancaea_sappan_L._Tod,45
+52,0,Bidens pilosa L.,鬼针草,鬼针草,Bidens_pilosa_L,87
+53,0,Bistorta officinalis Raf.,拳参,拳参,Bistorta_officinalis_Raf,38
+54,0,Bletilla striata (Thunb. ex A. Murray) Rchb. f.,白及,白芨,Bletilla_striata_Thunb._ex_A._Murray_Rchb._f,26
+55,0,Boehmeria nivea (L.) Gaudich.,苎麻,苎麻根,Boehmeria_nivea_L._Gaudich,34
+56,0,Bolboschoenus maritimus (L.) Palla,三棱草,三棱,Bolboschoenus_maritimus_L._Palla,99
+57,0,Bolbostemma paniculatum (Maxim.) Franquet,假贝母,土贝母,Bolbostemma_paniculatum_Maxim._Franquet,75
+58,0,Bombax ceiba L.,木棉,木棉,Bombax_ceiba_L,106
+59,0,Botryodiscia tetrandra (S. Moore) L. Lian & Wei Wang,防己,防己,Botryodiscia_tetrandra_S._Moore_L._Lian_&_Wei_Wang,95
+60,0,Broussonetia monoica Hance,楮,楮实子,Broussonetia_monoica_Hance,43
+61,0,Brucea javanica (L.) Merr.,鸦胆子,鸦胆子,Brucea_javanica_L._Merr,92
+62,0,Bryophyllum pinnatum (L. f.) Oken,落地生根,落地生根,Bryophyllum_pinnatum_L._f._Oken,75
+63,0,Buddleja officinalis Maxim.,密蒙花,密蒙花,Buddleja_officinalis_Maxim,96
+64,0,Caesalpinia minax Hance,喙荚鹰叶刺,石莲,Caesalpinia_minax_Hance,71
+65,0,Calathodes oxycarpa Sprague,鸡爪草,鸡爪草,Calathodes_oxycarpa_Sprague,98
+66,0,Callicarpa bodinieri H. Lév.,紫珠,"紫珠叶,紫珠草",Callicarpa_bodinieri_H._Lév,167
+67,0,Calystegia hederacea Wall.,打碗花,面根藤,Calystegia_hederacea_Wall,39
+68,3,Campanumoeus javanica Bl.,大花金钱豹,土党参,Campanumoeus_javanica_Bl,90
+69,0,Campsis grandiflora (Thunb.) K. Schum.,凌霄,凌霄花,Campsis_grandiflora_Thunb._K._Schum,91
+70,0,Camptotheca acuminata Decne.,喜树,喜树果,Camptotheca_acuminata_Decne,60
+71,0,Canarium album (Lour.) Raeusch. ex DC.,橄榄,青果,Canarium_album_Lour._Raeusch._ex_DC,51
+72,0,Cannabis sativa L.,大麻,火麻仁,Cannabis_sativa_L,79
+73,0,Capsella bursa-pastoris (L.) Medik.,荠,荠菜,Capsella_bursa-pastoris_L._Medik,50
+74,0,Carthamus tinctorius L.,红花,红花,Carthamus_tinctorius_L,88
+75,0,Celosia argentea L.,青葙,青葙子,Celosia_argentea_L,62
+76,0,Celosia cristata L.,鸡冠花,鸡冠花,Celosia_cristata_L,50
+77,0,Changium smyrnioides H. Wolff,明党参,明党参,Changium_smyrnioides_H._Wolff,87
+78,0,Chrysanthemum indicum L.,野菊,野菊花,Chrysanthemum_indicum_L,109
+79,0,Cibotium barometz (L.) J. Sm.,金毛狗,狗脊,Cibotium_barometz_L._J._Sm,108
+80,0,Cichorium intybus L.,菊苣,菊苣,Cichorium_intybus_L,64
+81,0,Cistanche deserticola Ma,肉苁蓉,肉苁蓉,Cistanche_deserticola_Ma,91
+82,0,Citrullus lanatus (Thunb.) Matsum. & Nakai,西瓜,西瓜皮,Citrullus_lanatus_Thunb._Matsum._&_Nakai,82
+83,0,Citrus aurantium L.,酸橙,"枳,枳实",Citrus_aurantium_L,123
+84,0,Citrus maxima (Burm.) Merr.,柚,化橘红,Citrus_maxima_Burm._Merr,85
+85,0,Citrus medica L.,香橼,香橼,Citrus_medica_L,69
+86,0,Citrus reticulata Blanco,柑橘,"橘核,陈皮,青皮",Citrus_reticulata_Blanco,278
+87,0,Clematis chinensis Osbeck,威灵仙,威灵仙,Clematis_chinensis_Osbeck,54
+88,0,Cnidium monnieri (L.) Spreng.,蛇床,蛇床子,Cnidium_monnieri_L._Spreng,92
+89,0,Codonopsis pilosula (Franch.) Nannf.,党参,党参,Codonopsis_pilosula_Franch._Nannf,93
+90,0,Coix lacryma-jobi L.,薏苡,薏苡仁,Coix_lacryma-jobi_L,99
+91,0,Conioselinum anthriscoides 'Chuanxiong',川芎,川芎,Conioselinum_anthriscoides_'Chuanxiong',72
+92,3,Cordyceps sinensis (Berk.) Sacc.,冬虫夏草,冬虫夏草,Cordyceps_sinensis_Berk._Sacc,94
+93,0,Cornus officinalis Sieb. & Zucc.,山茱萸,山茱萸,Cornus_officinalis_Sieb._&_Zucc,102
+94,0,Corydalis bungeana Turcz.,地丁草,苦地丁,Corydalis_bungeana_Turcz,28
+95,0,Corydalis decumbens (Thunb.) Pers.,夏天无,夏天无,Corydalis_decumbens_Thunb._Pers,33
+96,0,Corydalis yanhusuo (Y. H. Chou & C. C. Hsu) W. T. Wang ex Z. Y. Su & C. Y. Wu,延胡索,延胡索,Corydalis_yanhusuo_Y._H._Chou_&_C._C._Hsu_W._T._Wang_ex_Z._Y._Su_&_C._Y._Wu,60
+97,0,Crataegus pinnatifida Bunge,山楂,山楂叶,Crataegus_pinnatifida_Bunge,35
+98,0,Cremastra appendiculata (D. Don) Makino,杜鹃兰,山慈菇,Cremastra_appendiculata_D._Don_Makino,72
+99,0,Crocus sativus L.,番红花,西红花,Crocus_sativus_L,90
+100,0,Crotalaria sessiliflora L.,农吉利,农吉利,Crotalaria_sessiliflora_L,40
+101,0,Croton tiglium L.,巴豆,巴豆,Croton_tiglium_L,81
+102,0,Cucumis melo L.,甜瓜,甜瓜子,Cucumis_melo_L,58
+103,0,Cucurbita moschata (Duchesne ex Lam.) Duchesne ex Poir.,南瓜,南瓜子,Cucurbita_moschata_Duchesne_ex_Lam._Duchesne_ex_Poir,110
+104,0,Cullen corylifolium (L.) Medik.,补骨脂,补骨脂,Cullen_corylifolium_L._Medik,74
+105,0,Curculigo orchioides Gaertn.,仙茅,仙茅,Curculigo_orchioides_Gaertn,44
+106,0,Curcuma aromatica Salisb.,郁金,郁金,Curcuma_aromatica_Salisb,55
+107,0,Curcuma longa L.,姜黄,片姜黄,Curcuma_longa_L,95
+108,0,Curcuma phaeocaulis Valeton,莪术,莪术,Curcuma_phaeocaulis_Valeton,54
+109,0,Cuscuta chinensis Lam.,菟丝子,菟丝子,Cuscuta_chinensis_Lam,95
+110,0,Cyathula officinalis K. C. Kuan,川牛膝,川牛膝,Cyathula_officinalis_K._C._Kuan,79
+111,0,Cynanchum rostellatum (Turcz.) Liede & Khanum,萝藦,萝藦,Cynanchum_rostellatum_Turcz._Liede_&_Khanum,113
+112,0,Cynomorium songaricum Rupr.,锁阳,锁阳,Cynomorium_songaricum_Rupr,88
+113,0,Cyperus rotundus L.,香附子,香附,Cyperus_rotundus_L,68
+114,0,Cyrtomium fortunei J. Sm.,贯众,贯众,Cyrtomium_fortunei_J._Sm,93
+115,3,Daemonorops draco Bl.,麒麟竭,血竭,Daemonorops_draco_Bl,48
+116,0,Daemonorops jenkinsiana (Griff.) Mart.,黄藤,黄藤干,Daemonorops_jenkinsiana_Griff._Mart,17
+117,0,Dalbergia odorifera T. C. Chen,降香,降香,Dalbergia_odorifera_T._C._Chen,51
+118,0,Daphne genkwa Siebold & Zucc.,芫花,芫花,Daphne_genkwa_Siebold_&_Zucc,105
+119,0,Davallia trichomanoides Blume,骨碎补,骨碎补,Davallia_trichomanoides_Blume,55
+120,0,Dendrobium officinale Kimura & Migo,铁皮石斛,铁皮石斛,Dendrobium_officinale_Kimura_&_Migo,70
+121,0,Dianthus superbus L.,瞿麦,瞿麦,Dianthus_superbus_L,100
+122,0,Dicliptera chinensis (L.) Juss.,狗肝菜,狗肝菜,Dicliptera_chinensis_L._Juss,65
+123,0,Dimocarpus longan Lour.,龙眼,龙眼肉,Dimocarpus_longan_Lour,97
+124,0,Dioscorea nipponica Makino,穿龙薯蓣,穿山龙,Dioscorea_nipponica_Makino,58
+125,0,Dioscorea polystachya Turcz.,薯蓣,山药,Dioscorea_polystachya_Turcz,89
+126,0,"Dioscorea spongiosa J. Q. Xi, M. Mizuno & W. L. Zhao",绵萆薢,绵萆薢,Dioscorea_spongiosa_J._Q._Xi_M._Mizuno_&_W._L._Zhao,66
+127,0,Diospyros kaki Thunb.,柿,柿蒂,Diospyros_kaki_Thunb,77
+128,0,Dipsacus asper Wall.,川续断,续断,Dipsacus_asper_Wall,39
+129,0,Draba nemorosa L.,葶苈,葶苈子,Draba_nemorosa_L,52
+130,0,Dracaena cochinchinensis (Lour.) S. C. Chen,剑叶龙血树,龙血竭,Dracaena_cochinchinensis_Lour._S._C._Chen,61
+131,0,Duchesnea indica (Andr.) Focke,蛇莓,蛇莓,Duchesnea_indica_Andr._Focke,86
+132,0,Dumasia forrestii Diels,小鸡藤,鸡矢藤,Dumasia_forrestii_Diels,90
+133,0,Dysosma versipellis (Hance) M. Cheng,八角莲,八角莲,Dysosma_versipellis_Hance_M._Cheng,91
+134,0,Echinops davuricus Trevir.,蓝刺头,禹州漏芦,Echinops_davuricus_Trevir,77
+135,0,Eclipta prostrata (L.) L.,鳢肠,墨旱莲,Eclipta_prostrata_L._L,25
+136,0,Eleocharis dulcis (Burm. f.) Trin. ex Hensch.,荸荠,荸荠,Eleocharis_dulcis_Burm._f._Trin._ex_Hensch,70
+137,0,Elephantopus scaber L.,地胆草,苦地胆,Elephantopus_scaber_L,47
+138,0,Eleutherococcus senticosus (Rupr. & Maxim.) Maxim.,刺五加,刺五加,Eleutherococcus_senticosus_Rupr._&_Maxim._Maxim,169
+139,0,Ephedra dawuensis Y. Yang,道孚麻黄,麻黄根,Ephedra_dawuensis_Y._Yang,111
+140,0,Epimedium brevicornu Maxim.,淫羊藿,淫羊藿,Epimedium_brevicornu_Maxim,66
+141,0,Equisetum arvense L.,问荆,问荆,Equisetum_arvense_L,70
+142,0,Eriobotrya japonica (Thunb.) Lindl.,枇杷,枇杷叶,Eriobotrya_japonica_Thunb._Lindl,103
+143,0,Eucalyptus globulus Labill.,蓝桉,一口钟,Eucalyptus_globulus_Labill,69
+144,0,Euchresta japonica Hook. f. ex Regel,山豆根,山豆根,Euchresta_japonica_Hook._f._ex_Regel,40
+145,0,Eucommia ulmoides Oliv.,杜仲,杜仲,Eucommia_ulmoides_Oliv,148
+146,0,Euonymus alatus (Thunb.) Siebold,卫矛,鬼箭羽,Euonymus_alatus_Thunb._Siebold,63
+147,0,Euonymus fortunei (Turcz.) Hand.-Mazz.,扶芳藤,扶芳藤,Euonymus_fortunei_Turcz._Hand.-Mazz,113
+148,0,Euphorbia helioscopia L.,泽漆,泽漆,Euphorbia_helioscopia_L,78
+149,0,Euphorbia hirta L.,飞扬草,飞扬草,Euphorbia_hirta_L,83
+150,0,Euphorbia humifusa Willd.,地锦草,地锦草,Euphorbia_humifusa_Willd,80
+151,0,Euphorbia kansui Liou ex S. B. Ho,甘遂,甘遂,Euphorbia_kansui_Liou_ex_S._B._Ho,40
+152,0,Euryale ferox Salisb. ex K. D. Koenig & Sims,芡,芡实,Euryale_ferox_Salisb._ex_K._D._Koenig_&_Sims,57
+153,0,Fagopyrum dibotrys (D. Don) Hara,金荞麦,金荞麦,Fagopyrum_dibotrys_D._Don_Hara,52
+154,0,Ferula sinkiangensis K. M. Shen,新疆阿魏,阿魏,Ferula_sinkiangensis_K._M._Shen,53
+155,0,Ficus carica L.,无花果,无花果,Ficus_carica_L,92
+156,0,Firmiana simplex (L.) W. Wight,梧桐,梧桐树根,Firmiana_simplex_L._W._Wight,40
+157,0,Flemingia prostrata Roxb. Junior ex Roxb.,千斤拔,千斤拔,Flemingia_prostrata_Roxb._Junior_ex_Roxb,105
+158,0,Forsythia suspensa (Thunb.) Vahl,连翘,连翘,Forsythia_suspensa_Thunb._Vahl,91
+159,0,Fraxinus chinensis Roxb.,白蜡树,秦皮,Fraxinus_chinensis_Roxb,88
+160,0,Fritillaria thunbergii Miq.,浙贝母,浙贝母,Fritillaria_thunbergii_Miq,88
+161,0,Fritillaria ussuriensis Maxim.,平贝母,平贝母,Fritillaria_ussuriensis_Maxim,103
+162,3,Garcinia hanburyi Hook.f.,藤黄,藤黄,Garcinia_hanburyi_Hook.f,35
+163,0,Gardenia jasminoides J. Ellis,栀子,栀子,Gardenia_jasminoides_J._Ellis,114
+164,0,Gentiana macrophylla Pall.,秦艽,秦艽,Gentiana_macrophylla_Pall,91
+165,0,Gentiana scabra Bunge,龙胆,龙胆,Gentiana_scabra_Bunge,44
+166,0,Geranium wilfordii Maxim.,老鹳草,老鹳草,Geranium_wilfordii_Maxim,110
+167,0,Geum japonicum Thunb.,日本路边青,蓝布正,Geum_japonicum_Thunb,83
+168,0,Ginkgo biloba L.,银杏,"白果,银杏叶",Ginkgo_biloba_L,213
+169,0,Glechoma longituba (Nakai) Kupr.,活血丹,连钱草,Glechoma_longituba_Nakai_Kupr,105
+170,0,Gleditsia sinensis Lam.,皂荚,"猪牙皂,皂荚,皂荚子,皂角,皂角刺",Gleditsia_sinensis_Lam,503
+171,0,Glycine max (L.) Merr.,大豆,黑豆,Glycine_max_L._Merr,92
+172,0,Glycyrrhiza uralensis Fisch.,甘草,"炙甘草,甘草",Glycyrrhiza_uralensis_Fisch,185
+173,0,Grangea maderaspatana (L.) Poir.,田基黄,田基黄,Grangea_maderaspatana_L._Poir,42
+174,0,Gynostemma pentaphyllum (Thunb.) Makino,绞股蓝,绞股蓝,Gynostemma_pentaphyllum_Thunb._Makino,20
+175,0,Gypsophila vaccaria Sm.,麦蓝菜,王不留行,Gypsophila_vaccaria_Sm,42
+176,0,Hedysarum polybotrys Hand.-Mazz.,多序岩黄芪,红芪,Hedysarum_polybotrys_Hand.-Mazz,83
+177,0,Helianthus tuberosus L.,菊芋,洋姜,Helianthus_tuberosus_L,70
+178,0,Helicteres angustifolia L.,山芝麻,山芝麻,Helicteres_angustifolia_L,80
+179,0,Hemisteptia lyrata (Bunge) Fisch. & C. A. Mey.,泥胡菜,泥胡菜,Hemisteptia_lyrata_Bunge_Fisch._&_C._A._Mey,87
+180,0,Heracleum hemsleyanum Diels,独活,独活,Heracleum_hemsleyanum_Diels,111
+181,0,Hibiscus syriacus L.,木槿,木槿,Hibiscus_syriacus_L,128
+182,0,Hippophae rhamnoides L.,沙棘,沙棘,Hippophae_rhamnoides_L,107
+183,0,Homalomena occulta (Lour.) Schott,千年健,千年健,Homalomena_occulta_Lour._Schott,101
+184,0,Houttuynia cordata Thunb.,蕺菜,鱼腥草,Houttuynia_cordata_Thunb,90
+185,0,Hovenia acerba Lindl.,枳椇,枳椇子,Hovenia_acerba_Lindl,70
+186,0,Humulus lupulus L.,啤酒花,啤酒花,Humulus_lupulus_L,103
+187,0,Hydrocotyle sibthorpioides Lam.,天胡荽,天胡荽,Hydrocotyle_sibthorpioides_Lam,79
+188,0,Hyoscyamus niger L.,天仙子,天仙子,Hyoscyamus_niger_L,91
+189,0,Hypericum perforatum L.,贯叶连翘,贯叶金丝桃,Hypericum_perforatum_L,82
+190,0,Hypericum przewalskii Maxim,突脉金丝桃,大对经草,Hypericum_przewalskii_Maxim,16
+191,0,Ichtyoselmis macrantha (Oliv.) Lidén,黄药,黄药子,Ichtyoselmis_macrantha_Oliv._Lidén,88
+192,0,Ilex cornuta Lindl. & Paxton,枸骨,枸骨叶,Ilex_cornuta_Lindl._&_Paxton,91
+193,0,Ilex latifolia Thunb.,大叶冬青,苦丁茶,Ilex_latifolia_Thunb,82
+194,0,Ilex rotunda Thunb.,铁冬青,救必应,Ilex_rotunda_Thunb,40
+195,0,Imperata cylindrica (L.) P. Beauv.,白茅,白茅根,Imperata_cylindrica_L._P._Beauv,16
+196,0,Inula japonica Thunb.,旋覆花,"旋覆花,金沸草",Inula_japonica_Thunb,145
+197,0,Ipomoea nil (L.) Roth,牵牛,牵牛子,Ipomoea_nil_L._Roth,85
+198,0,Iris japonica Thunb.,蝴蝶花,扁竹根,Iris_japonica_Thunb,40
+199,0,Isatis tinctoria L.,菘蓝,青黛,Isatis_tinctoria_L,37
+200,0,Isodon rubescens (Hemsl.) H. Hara,碎米桠,冬凌草,Isodon_rubescens_Hemsl._H._Hara,59
+201,0,Ixeris polycephala Cass. ex DC.,苦荬菜,苦荬菜,Ixeris_polycephala_Cass._ex_DC,55
+202,0,Jasminum sambac (L.) Aiton,茉莉花,茉莉花,Jasminum_sambac_L._Aiton,118
+203,0,Juncus effusus L.,灯芯草,灯心草,Juncus_effusus_L,62
+204,0,Justicia adhatoda L.,鸭嘴花,大驳骨,Justicia_adhatoda_L,43
+205,0,Kadsura longipedunculata Finet & Gagnep.,南五味子,"五香血藤,南五味子",Kadsura_longipedunculata_Finet_&_Gagnep,141
+206,0,Kalopanax septemlobus (Thunb.) Koidz.,刺楸,刺楸树根,Kalopanax_septemlobus_Thunb._Koidz,90
+207,0,Knoxia roxburghii (Spreng.) M. A. Rau,红大戟,红大戟,Knoxia_roxburghii_Spreng._M._A._Rau,60
+208,0,Kummerowia striata (Thunb.) Schindl.,鸡眼草,鸡眼草,Kummerowia_striata_Thunb._Schindl,92
+209,0,Lablab purpureus (L.) Sweet,扁豆,"扁豆根,白扁豆",Lablab_purpureus_L._Sweet,51
+210,0,Laggera crispata (Vahl) Hepper & J. R. I. Wood,翼齿六棱菊,臭灵丹草,Laggera_crispata_Vahl_Hepper_&_J._R._I._Wood,23
+211,0,Leonurus japonicus Houtt.,益母草,"益母草,茺蔚子",Leonurus_japonicus_Houtt,138
+212,0,Leptochloa chinensis (L.) Nees,千金子,千金子,Leptochloa_chinensis_L._Nees,80
+213,0,Ligustrum lucidum W. T. Aiton,女贞,女贞子,Ligustrum_lucidum_W._T._Aiton,110
+214,0,Lindera aggregata (Sims) Kosterm.,乌药,乌药,Lindera_aggregata_Sims_Kosterm,70
+215,0,Liquidambar formosana Hance,枫香树,"枫香脂,路路通",Liquidambar_formosana_Hance,106
+216,0,Lithospermum erythrorhizon Siebold & Zucc.,紫草,紫草,Lithospermum_erythrorhizon_Siebold_&_Zucc,37
+217,0,Livistona chinensis (Jacq.) R. Br. ex Mart.,蒲葵,蒲葵子,Livistona_chinensis_Jacq._R._Br._ex_Mart,93
+218,0,Lobelia chinensis Lour.,半边莲,半边莲,Lobelia_chinensis_Lour,87
+219,0,Lonicera hypoglauca Miq.,菰腺忍冬,山银花,Lonicera_hypoglauca_Miq,69
+220,0,Lonicera japonica Thunb.,忍冬,"忍冬藤,金银花",Lonicera_japonica_Thunb,164
+221,0,Lophatherum gracile Brongn.,淡竹叶,淡竹叶,Lophatherum_gracile_Brongn,113
+222,0,Luffa aegyptiaca Mill.,丝瓜,丝瓜络,Luffa_aegyptiaca_Mill,77
+223,0,Lycium chinense Mill.,枸杞,"地骨皮,枸杞子",Lycium_chinense_Mill,183
+224,0,Lycopodium japonicum Thunb.,石松,伸筋草,Lycopodium_japonicum_Thunb,104
+225,0,Lycopus lucidus Turcz. ex Benth.,地笋,泽兰,Lycopus_lucidus_Turcz._ex_Benth,72
+226,0,Lysimachia christinae Hance,过路黄,金钱草,Lysimachia_christinae_Hance,80
+227,0,Lysionotus pauciflorus Maxim.,吊石苣苔,石吊兰,Lysionotus_pauciflorus_Maxim,89
+228,0,Mahonia fortunei (Lindl.) Fedde,十大功劳,十大功劳,Mahonia_fortunei_Lindl._Fedde,171
+229,0,Malva verticillata L.,野葵,冬葵子,Malva_verticillata_L,103
+230,0,Marsdenia griffithii Hook. f.,大白药,白药子,Marsdenia_griffithii_Hook._f,101
+231,0,Marsdenia tenacissima (Roxb.) Moon,通光散,通光散,Marsdenia_tenacissima_Roxb._Moon,23
+232,0,Melastoma dodecandrum Lour.,地棯,"地棯,地稔根",Melastoma_dodecandrum_Lour,97
+233,0,Melia azedarach L.,楝,川楝子,Melia_azedarach_L,91
+234,0,Menispermum dauricum DC.,蝙蝠葛,北豆根,Menispermum_dauricum_DC,66
+235,0,Microcos paniculata L.,破布叶,布渣叶,Microcos_paniculata_L,54
+236,0,Momordica charantia L.,苦瓜,苦瓜,Momordica_charantia_L,80
+237,0,Momordica cochinchinensis (Lour.) Spreng.,木鳖子,木鳖子,Momordica_cochinchinensis_Lour._Spreng,98
+238,0,Morinda officinalis F. C. How,巴戟天,巴戟天,Morinda_officinalis_F._C._How,78
+239,0,Moringa oleifera Lam.,辣木,辣木籽,Moringa_oleifera_Lam,89
+240,0,Morus alba L.,桑,"桑枝,桑椹,桑白皮",Morus_alba_L,249
+241,0,Murraya exotica L.,九里香,九里香,Murraya_exotica_L,84
+242,0,Myristica fragrans Houtt.,肉豆蔻,肉豆蔻,Myristica_fragrans_Houtt,83
+243,0,Nanhaia speciosa (Champ. ex Benth.) J. Compton & Schrire,南海藤,牛大力,Nanhaia_speciosa_Champ._ex_Benth._J._Compton_&_Schrire,64
+244,0,Nardostachys jatamansi (D. Don) DC.,甘松,甘松,Nardostachys_jatamansi_D._Don_DC,72
+245,0,Nauclea officinalis (Pierre ex Pit.) Merr. & Chun,乌檀,胆木,Nauclea_officinalis_Pierre_ex_Pit._Merr._&_Chun,20
+246,0,Nelumbo nucifera Gaertn.,莲,"天山雪莲,荷叶,莲子,莲子心,莲房,莲须,藕节",Nelumbo_nucifera_Gaertn,553
+247,0,Nervilia fordii (Hance) Schltr.,毛唇芋兰,青天葵,Nervilia_fordii_Hance_Schltr,39
+248,0,Odontosoria chinensis J. Sm.,乌蕨,乌蕨,Odontosoria_chinensis_J._Sm,71
+249,0,Ophioglossum vulgatum L.,瓶尔小草,一支箭,Ophioglossum_vulgatum_L,25
+250,0,Opuntia dillenii (Ker Gawl.) Haw.,仙人掌,仙人掌,Opuntia_dillenii_Ker_Gawl._Haw,85
+251,0,Orostachys fimbriata (Turcz.) A. Berger,瓦松,瓦松,Orostachys_fimbriata_Turcz._A._Berger,46
+252,0,Oroxylum indicum (L.) Kurz,木蝴蝶,木蝴蝶,Oroxylum_indicum_L._Kurz,66
+253,0,Oryza sativa L.,稻,"糯稻根,谷芽",Oryza_sativa_L,204
+254,0,Osmanthus fragrans (Thunb.) Lour.,木樨,桂花,Osmanthus_fragrans_Thunb._Lour,99
+255,0,Paeonia lactiflora Pall.,芍药,"白芍,赤芍",Paeonia_lactiflora_Pall,122
+256,0,Paeonia suffruticosa Andrews,牡丹,牡丹皮,Paeonia_suffruticosa_Andrews,64
+257,0,Panax bipinnatifidus Seem.,疙瘩七,竹节参,Panax_bipinnatifidus_Seem,48
+258,0,Panax ginseng C. A. Mey.,人参,"人参,红参,高丽参",Panax_ginseng_C._A._Mey,278
+259,0,Panax notoginseng (Burkill) F. H. Chen ex C. H. Chow,三七,"三七,金不换",Panax_notoginseng_Burkill_F._H._Chen_ex_C._H._Chow,143
+260,0,Panax quinquefolius L.,西洋参,西洋参,Panax_quinquefolius_L,91
+261,0,Papaver somniferum L.,罂粟,罂粟壳,Papaver_somniferum_L,91
+262,0,Paratinospora sagittata (Oliv.) Wei Wang,青牛胆,金果榄,Paratinospora_sagittata_Oliv._Wei_Wang,26
+263,0,Paris polyphylla Sm.,七叶一枝花,"七叶一枝花,重楼",Paris_polyphylla_Sm,120
+264,0,Passiflora caerulea L.,西番莲,西番莲,Passiflora_caerulea_L,83
+265,0,Patrinia scabiosifolia Fisch. ex Trevir.,败酱,败酱草,Patrinia_scabiosifolia_Fisch._ex_Trevir,22
+266,0,Pedicularis achilleifolia Steph. ex Willd.,蓍草叶马先蒿,蓍草,Pedicularis_achilleifolia_Steph._ex_Willd,104
+267,0,Peperomia blanda (Jacq.) Kunth,石蝉草,石蝉草,Peperomia_blanda_Jacq._Kunth,30
+268,0,Perilla frutescens (L.) Britton,紫苏,"紫苏叶,紫苏子,紫苏梗",Perilla_frutescens_L._Britton,269
+269,0,Perilla frutescens var. crispa (Thunb.) Hand.-Mazz.,变种茴茴苏,白苏子,Perilla_frutescens_var._crispa_Thunb._Hand.-Mazz,75
+270,0,Periploca sepium Bunge,杠柳,香加皮,Periploca_sepium_Bunge,93
+271,0,Persicaria orientalis (L.) Spach,红蓼,水红花子,Persicaria_orientalis_L._Spach,84
+272,0,Persicaria perfoliata (L.) H. Gross,扛板归,杠板归,Persicaria_perfoliata_L._H._Gross,54
+273,0,Phlomoides rotata (Benth. ex Hook. f.) Mathiesen,独一味,独一味,Phlomoides_rotata_Benth._ex_Hook._f._Mathiesen,65
+274,0,Phragmites australis (Cav.) Trin. ex Steud.,芦苇,芦根,Phragmites_australis_Cav._Trin._ex_Steud,84
+275,0,Phyllanthus emblica L.,余甘子,余甘子,Phyllanthus_emblica_L,93
+276,0,Phyllanthus urinaria L.,叶下珠,叶下珠,Phyllanthus_urinaria_L,77
+277,0,Phyllolobium chinense Fisch. ex DC.,蔓黄芪,沙苑子,Phyllolobium_chinense_Fisch._ex_DC,72
+278,0,Phyllostachys nigra (Lodd. ex Lindl.) Munro,紫竹,"竹沥,竹茹",Phyllostachys_nigra_Lodd._ex_Lindl._Munro,129
+279,0,Physochlaina infundibularis Kuang,漏斗脬囊草,华山参,Physochlaina_infundibularis_Kuang,75
+280,0,Picrasma quassioides (D. Don) Benn.,苦木,苦木,Picrasma_quassioides_D._Don_Benn,89
+281,0,Pinellia pedatisecta Schott,虎掌,掌叶半夏,Pinellia_pedatisecta_Schott,70
+282,0,Pinus massoniana Lamb.,马尾松,松香,Pinus_massoniana_Lamb,85
+283,0,Pinus tabuliformis Carrière,油松,油松节,Pinus_tabuliformis_Carrière,61
+284,0,Piper kadsura (Choisy) Ohwi,风藤,海风藤,Piper_kadsura_Choisy_Ohwi,99
+285,0,Pittosporum tobira (Thunb.) W. T. Aiton,海桐,海桐皮,Pittosporum_tobira_Thunb._W._T._Aiton,81
+286,0,Plantago asiatica L.,车前,"车前子,车前草",Plantago_asiatica_L,171
+287,0,Platycladus orientalis (L.) Franco,侧柏,"侧柏叶,柏子仁",Platycladus_orientalis_L._Franco,181
+288,0,Platycodon grandiflorus (Jacq.) A. DC.,桔梗,桔梗,Platycodon_grandiflorus_Jacq._A._DC,69
+289,0,Pleuropterus ciliinervis Nakai,毛脉首乌,红药子,Pleuropterus_ciliinervis_Nakai,38
+290,0,Pleuropterus multiflorus (Thunb.) Nakai,何首乌,何首乌,Pleuropterus_multiflorus_Thunb._Nakai,48
+291,0,Plumeria rubra L.,鸡蛋花,鸡蛋花,Plumeria_rubra_L,112
+292,0,Pogonatherum crinitum (Thunb.) Kunth,金丝草,金丝草,Pogonatherum_crinitum_Thunb._Kunth,83
+293,0,Polygala fallax Hemsl.,黄花倒水莲,黄花倒水莲,Polygala_fallax_Hemsl,97
+294,0,Polygala japonica Houtt.,瓜子金,瓜子金,Polygala_japonica_Houtt,20
+295,0,Polygonatum sibiricum Redouté,黄精,黄精,Polygonatum_sibiricum_Redouté,72
+296,0,Polygonum aviculare L.,萹蓄,扁蓄,Polygonum_aviculare_L,104
+297,0,Portulaca oleracea L.,马齿苋,马齿苋,Portulaca_oleracea_L,76
+298,0,Potentilla chinensis Ser.,委陵菜,委陵菜,Potentilla_chinensis_Ser,70
+299,0,Potentilla discolor Bunge,翻白草,翻白草,Potentilla_discolor_Bunge,95
+300,0,Pouzolzia zeylanica (L.) Benn. & R. Br.,雾水葛,雾水葛,Pouzolzia_zeylanica_L._Benn._&_R._Br,42
+301,0,Prinsepia uniflora Batalin,蕤核,蕤仁,Prinsepia_uniflora_Batalin,89
+302,0,Prunella vulgaris L.,夏枯草,夏枯草,Prunella_vulgaris_L,83
+303,0,Prunus armeniaca L.,杏,杏仁,Prunus_armeniaca_L,100
+304,0,Prunus japonica Thunb.,郁李,郁李仁,Prunus_japonica_Thunb,92
+305,0,Prunus mume Siebold & Zucc.,梅,乌梅,Prunus_mume_Siebold_&_Zucc,92
+306,0,Prunus persica (L.) Batsch,桃,"核桃仁,桃仁,桃枝",Prunus_persica_L._Batsch,263
+307,0,Psammosilene tunicoides W. C. Wu & C. Y. Wu,金铁锁,金铁锁,Psammosilene_tunicoides_W._C._Wu_&_C._Y._Wu,61
+308,0,Pseudocydonia sinensis (Thouin) C. K. Schneid.,木瓜,木瓜,Pseudocydonia_sinensis_Thouin_C._K._Schneid,84
+309,0,Pseudostellaria heterophylla (Miq.) Pax,孩儿参,太子参,Pseudostellaria_heterophylla_Miq._Pax,95
+310,0,Pteris multifida Poir.,井栏边草,凤尾草,Pteris_multifida_Poir,100
+311,0,Punica granatum L.,石榴,石榴皮,Punica_granatum_L,72
+312,0,Pyrola calliantha Andres,鹿蹄草,鹿衔草,Pyrola_calliantha_Andres,37
+313,0,Pyrrosia lingua (Thunb.) Farw.,石韦,石韦,Pyrrosia_lingua_Thunb._Farw,90
+314,0,Raphanus sativus L.,萝卜,莱菔子,Raphanus_sativus_L,71
+315,0,Rehmannia glutinosa (Gaertn.) Libosch. ex Fisch. & C. A. Mey.,地黄,"熟地黄,生地黄",Rehmannia_glutinosa_Gaertn._Libosch._ex_Fisch._&_C._A._Mey,186
+316,0,Reineckea carnea (Andrews) Kunth,吉祥草,吉祥草,Reineckea_carnea_Andrews_Kunth,93
+317,0,Reynoutria japonica Houtt.,虎杖,虎杖,Reynoutria_japonica_Houtt,70
+318,0,Rhaponticum uniflorum (L.) DC.,漏芦,漏芦,Rhaponticum_uniflorum_L._DC,49
+319,0,Rhodiola rosea L.,红景天,红景天,Rhodiola_rosea_L,83
+320,0,Rhodobryum roseum Limpr.,大叶藓,回心草,Rhodobryum_roseum_Limpr,79
+321,0,Rhus chinensis Mill.,盐麸木,五倍子,Rhus_chinensis_Mill,61
+322,0,Ricinus communis L.,蓖麻,蓖麻子,Ricinus_communis_L,89
+323,0,Rosa chinensis Jacq.,月季花,月季花,Rosa_chinensis_Jacq,99
+324,0,Rosa laevigata Michx.,金樱子,金樱子,Rosa_laevigata_Michx,97
+325,0,Rosa roxburghii Tratt.,缫丝花,刺梨根,Rosa_roxburghii_Tratt,35
+326,0,Rosa rugosa Thunb.,玫瑰,玫瑰花,Rosa_rugosa_Thunb,87
+327,0,Rubia cordifolia L.,茜草,茜草,Rubia_cordifolia_L,99
+328,0,Rubus idaeus L.,覆盆子,覆盆子,Rubus_idaeus_L,102
+329,0,Rumex japonicus Houtt.,羊蹄,"羊蹄根,羊蹄草",Rumex_japonicus_Houtt,31
+330,0,Sabia japonica Maxim.,清风藤,干清风藤,Sabia_japonica_Maxim,29
+331,0,Salvia cavaleriei H. Lév.,贵州鼠尾草,朱砂草,Salvia_cavaleriei_H._Lév,34
+332,0,Salvia chinensis Benth.,华鼠尾草,石见穿,Salvia_chinensis_Benth,52
+333,0,Salvia japonica Thunb.,鼠尾草,鼠尾草,Salvia_japonica_Thunb,107
+334,0,Salvia miltiorrhiza Bunge,丹参,丹参,Salvia_miltiorrhiza_Bunge,82
+335,0,Salvia plebeia R. Br.,荔枝草,荔枝草,Salvia_plebeia_R._Br,93
+336,0,Sambucus javanica Reinw. ex Blume,接骨草,陆英,Sambucus_javanica_Reinw._ex_Blume,26
+337,0,Sanguisorba officinalis L.,地榆,地榆,Sanguisorba_officinalis_L,38
+338,0,Santalum album L.,檀香,檀香,Santalum_album_L,40
+339,0,Sapindus mukorossi Gaertn.,无患子,无患子,Sapindus_mukorossi_Gaertn,97
+340,0,Sarcandra glabra (Thunb.) Nakai,草珊瑚,肿节风,Sarcandra_glabra_Thunb._Nakai,32
+341,0,Sarcopyramis napalensis Wall.,楮头红,楮头红,Sarcopyramis_napalensis_Wall,36
+342,0,Sargentodoxa cuneata (Oliv.) Rehd. & E. H. Wilson,大血藤,大血藤,Sargentodoxa_cuneata_Oliv._Rehd._&_E._H._Wilson,47
+343,0,Sauromatum giganteum (Engl.) Cusimano & Hett.,独角莲,白附子,Sauromatum_giganteum_Engl._Cusimano_&_Hett,82
+344,0,Saururus chinensis (Lour.) Baill.,三白草,三白草,Saururus_chinensis_Lour._Baill,96
+345,0,Saxifraga stolonifera Curtis,虎耳草,虎耳草,Saxifraga_stolonifera_Curtis,61
+346,0,Scaphium wallichii (Wall. ex G. Don) Schott & Endl.,胖大海,胖大海,Scaphium_wallichii_Wall._ex_G._Don_Schott_&_Endl,96
+347,0,Schisandra chinensis (Turcz.) Baill.,五味子,五味子,Schisandra_chinensis_Turcz._Baill,108
+348,0,Scleromitrion diffusum (Willd.) R. J. Wang,白花蛇舌草,白花蛇舌草,Scleromitrion_diffusum_Willd._R._J._Wang,93
+349,0,Scrophularia ningpoensis Hemsl.,玄参,玄参,Scrophularia_ningpoensis_Hemsl,59
+350,0,Scutellaria barbata D. Don,半枝莲,半枝莲,Scutellaria_barbata_D._Don,61
+351,0,Sechium edule (Jacq.) Sw.,佛手瓜,佛手,Sechium_edule_Jacq._Sw,43
+352,0,Sedum sarmentosum Bunge,垂盆草,垂盆草,Sedum_sarmentosum_Bunge,80
+353,0,Selaginella doederleinii Hieron.,深绿卷柏,石上柏,Selaginella_doederleinii_Hieron,40
+354,0,Selaginella tamariscina (P. Beauv.) Spring,卷柏,卷柏,Selaginella_tamariscina_P._Beauv._Spring,160
+355,0,Semiaquilegia adoxoides (DC.) Makino,天葵,天葵子,Semiaquilegia_adoxoides_DC._Makino,82
+356,0,Senecio scandens Buch.-Ham. ex D. Don,千里光,千里光,Senecio_scandens_Buch.-Ham._ex_D._Don,95
+357,0,Senna alexandrina Milll,番泻叶,番泻叶,Senna_alexandrina_Milll,82
+358,0,Senna tora (L.) Roxb.,决明,决明子,Senna_tora_L._Roxb,78
+359,0,Sesamum indicum L.,芝麻,黑芝麻,Sesamum_indicum_L,78
+360,0,Setaria viridis (L.) P. Beauv.,狗尾草,狗尾草,Setaria_viridis_L._P._Beauv,98
+361,0,Sigesbeckia orientalis L.,豨莶,豨莶草,Sigesbeckia_orientalis_L,115
+362,0,Silybum marianum (L.) Gaertn.,水飞蓟,水飞蓟,Silybum_marianum_L._Gaertn,99
+363,0,Sinapis alba L.,白芥,白芥子,Sinapis_alba_L,89
+364,0,Sinocrassula indica (Decne.) A. Berger,石莲,石莲子,Sinocrassula_indica_Decne._A._Berger,87
+365,0,Sinomenium acutum (Thunb.) Rehder & E. H. Wilson,风龙,青风藤,Sinomenium_acutum_Thunb._Rehder_&_E._H._Wilson,71
+366,0,Siphonostegia chinensis Benth.,阴行草,北刘寄奴,Siphonostegia_chinensis_Benth,33
+367,0,Siraitia grosvenorii (Swingle) C. Jeffrey ex A. M. Lu & Zhi Y. Zhang,罗汉果,罗汉果,Siraitia_grosvenorii_Swingle_C._Jeffrey_ex_A._M._Lu_&_Zhi_Y._Zhang,66
+368,0,Smilax china L.,菝葜,菝葜,Smilax_china_L,76
+369,0,Smilax glabra Roxb.,土茯苓,茯苓,Smilax_glabra_Roxb,99
+370,0,Solanum lyratum Thunb.,白英,白英,Solanum_lyratum_Thunb,94
+371,0,Solanum nigrum L.,龙葵,龙葵,Solanum_nigrum_L,23
+372,0,Sonchus wightianus DC.,苣荬菜,苣荬菜,Sonchus_wightianus_DC,71
+373,0,Spatholobus suberectus Dunn,密花豆,鸡血藤,Spatholobus_suberectus_Dunn,63
+374,0,Speranskia tuberculata (Bunge) Baill.,地构叶,透骨草,Speranskia_tuberculata_Bunge_Baill,43
+375,0,Sphagneticola calendulacea (L.) Pruski,蟛蜞菊,"回春草,蟛蜞菊",Sphagneticola_calendulacea_L._Pruski,162
+376,0,Stellera chamaejasme L.,狼毒,狼毒,Stellera_chamaejasme_L,70
+377,0,Stemona japonica (Blume) Miq.,百部,百部,Stemona_japonica_Blume_Miq,107
+378,0,Stephania japonica (Thunb.) Miers,千金藤,千金藤,Stephania_japonica_Thunb._Miers,115
+379,0,Strobilanthes cusia (Nees) Kuntze,板蓝,"南板蓝根,板蓝根",Strobilanthes_cusia_Nees_Kuntze,66
+380,0,Strychnos nux-vomica L.,马钱子,马钱子,Strychnos_nux-vomica_L,99
+381,0,Styphnolobium japonicum (L.) Schott,槐,"槐花,槐角",Styphnolobium_japonicum_L._Schott,91
+382,0,Swertia bimaculata (Siebold & Zucc.) Hook. f. & Thomson ex C. B. Clarke,獐牙菜,鱼胆草,Swertia_bimaculata_Siebold_&_Zucc._Hook._f._&_Thomson_ex_C._B._Clarke,48
+383,0,Syringa oblata subsp. oblata,紫丁香,"丁香,白丁香",Syringa_oblata_subsp._oblata,104
+384,0,Syzygium nervosum DC.,水翁,水翁花,Syzygium_nervosum_DC,38
+385,0,Tadehagi triquetrum (L.) Ohashi,葫芦茶,葫芦茶,Tadehagi_triquetrum_L._Ohashi,50
+386,0,Taraxacum mongolicum Hand.-Mazz.,蒲公英,蒲公英,Taraxacum_mongolicum_Hand.-Mazz,95
+387,0,Taxillus sutchuenensis (Lecomte) Danser,川桑寄生,桑寄生,Taxillus_sutchuenensis_Lecomte_Danser,39
+388,0,Terminalia chebula Retz.,诃子,"毛诃子,西青果,诃子",Terminalia_chebula_Retz,201
+389,0,Tetrapanax papyrifer (Hook.) K. Koch,通脱木,通草,Tetrapanax_papyrifer_Hook._K._Koch,99
+390,0,Tetrastigma hemsleyanum Diels & Gilg,三叶崖爬藤,三叶青,Tetrastigma_hemsleyanum_Diels_&_Gilg,29
+391,0,Toddalia asiatica (L.) Lam.,飞龙掌血,飞龙掌血,Toddalia_asiatica_L._Lam,27
+392,0,Trachelospermum jasminoides (Lindl.) Lem.,络石,络石藤,Trachelospermum_jasminoides_Lindl._Lem,70
+393,0,Trachycarpus fortunei (Hook.) H. Wendl.,棕榈,棕榈,Trachycarpus_fortunei_Hook._H._Wendl,85
+394,0,Tribulus terrestris L.,蒺藜,蒺藜,Tribulus_terrestris_L,93
+395,0,Trichosanthes kirilowii Maxim.,栝楼,"天花粉,瓜蒌",Trichosanthes_kirilowii_Maxim,162
+396,0,Tripterygium wilfordii Hook. f.,雷公藤,雷公藤,Tripterygium_wilfordii_Hook._f,31
+397,0,Triticum aestivum L.,小麦,"浮小麦,麦芽",Triticum_aestivum_L,203
+398,0,Trollius chinensis Bunge,金莲花,金莲花,Trollius_chinensis_Bunge,91
+399,0,Tussilago farfara L.,款冬,款冬花,Tussilago_farfara_L,88
+400,0,Typha angustifolia L.,水烛,蒲黄,Typha_angustifolia_L,85
+401,0,Typhonium flagelliforme (Lodd.) Blume,鞭檐犁头尖,水半夏,Typhonium_flagelliforme_Lodd._Blume,71
+402,0,Uncaria rhynchophylla (Miq.) Miq. ex Havil.,钩藤,钩藤,Uncaria_rhynchophylla_Miq._Miq._ex_Havil,74
+403,0,Valeriana jatamansi Jones,蜘蛛香,蜘蛛香,Valeriana_jatamansi_Jones,66
+404,0,Verbena officinalis L.,马鞭草,马鞭草,Verbena_officinalis_L,95
+405,0,Veronicastrum axillare (Siebold & Zucc.) T. Yamaz.,爬岩红,腹水草,Veronicastrum_axillare_Siebold_&_Zucc._T._Yamaz,36
+406,0,Vigna radiata (L.) R. Wilczek,绿豆,绿豆,Vigna_radiata_L._R._Wilczek,78
+407,0,Vigna umbellata (Thunb.) Ohwi & Ohashi,赤小豆,赤小豆,Vigna_umbellata_Thunb._Ohwi_&_Ohashi,73
+408,0,Vincetoxicum atratum (Bunge) Morren & Decne.,白薇,白薇,Vincetoxicum_atratum_Bunge_Morren_&_Decne,55
+409,0,Vincetoxicum glaucescens (Decne.) C. Y. Wu & D. Z. Li,白前,白前,Vincetoxicum_glaucescens_Decne._C._Y._Wu_&_D._Z._Li,46
+410,0,Vincetoxicum pycnostelma Kitag.,徐长卿,徐长卿,Vincetoxicum_pycnostelma_Kitag,55
+411,0,Viola philippica Cav.,紫花地丁,紫花地丁,Viola_philippica_Cav,75
+412,0,Viscum coloratum (Kom.) Nakai,槲寄生,槲寄生,Viscum_coloratum_Kom._Nakai,113
+413,0,Vitis vinifera L.,葡萄,葡萄,Vitis_vinifera_L,90
+414,0,Wikstroemia indica (L.) C. A. Mey.,了哥王,了哥王,Wikstroemia_indica_L._C._A._Mey,26
+415,0,Youngia japonica (L.) DC.,黄鹌菜,黄鹌菜,Youngia_japonica_L._DC,96
+416,0,Zanthoxylum bungeanum Maxim.,花椒,椒目,Zanthoxylum_bungeanum_Maxim,60
+417,0,Zanthoxylum nitidum (Roxb.) DC.,两面针,两面针,Zanthoxylum_nitidum_Roxb._DC,94
+418,0,Zea mays L.,玉蜀黍,玉米须,Zea_mays_L,91
+419,0,Zingiber officinale Roscoe,姜,生姜皮,Zingiber_officinale_Roscoe,77
+420,0,Ziziphus jujuba Mill.,枣,大枣,Ziziphus_jujuba_Mill,30
+421,0,Ziziphus jujuba var. spinosa (Bunge) Hu ex H. F. Chow,变种酸枣,酸枣仁,Ziziphus_jujuba_var._spinosa_Bunge_Hu_ex_H._F._Chow,89

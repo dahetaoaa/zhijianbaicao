@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>本草知识库 · 智鉴百草</title>
+<style>
+  :root{
+    --pine:#1f4d3f; --pine-2:#2c6a55; --pine-3:#e8f1ec;
+    --paper:#fbf8f1; --paper-2:#f4efe3; --ink:#23302b; --ink-2:#5a6b64;
+    --gold:#c9a227; --cinnabar:#b8412f; --line:#e2dbcb;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{
+    font:15px/1.75 -apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+    color:var(--ink); background:var(--paper);
+    background-image:radial-gradient(circle at 12% 8%,#eef5f0 0,transparent 45%),
+                     radial-gradient(circle at 88% 92%,#f7f1e2 0,transparent 42%);
+  }
+  header{
+    padding:22px 32px 16px; border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,0));
+    position:sticky; top:0; z-index:10; backdrop-filter:blur(8px);
+  }
+  .brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .brand h1{margin:0;font-size:23px;letter-spacing:2px;color:var(--pine);font-weight:700}
+  .brand .sub{color:var(--ink-2);font-size:13px;letter-spacing:.5px}
+  .brand .seal{
+    margin-left:auto;font-size:12px;color:#fff;background:var(--cinnabar);
+    padding:4px 10px;border-radius:6px;letter-spacing:1px;
+  }
+  nav{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;align-items:center}
+  nav button{
+    font:inherit;font-size:14.5px;padding:8px 18px;border-radius:10px;cursor:pointer;
+    border:1px solid var(--line);background:#fff;color:var(--ink-2);transition:.18s;
+  }
+  nav button:hover{border-color:var(--pine-2);color:var(--pine)}
+  nav button.on{background:var(--pine);border-color:var(--pine);color:#fff;font-weight:600;box-shadow:0 4px 14px rgba(31,77,63,.22)}
+  nav .count{font-size:12px;opacity:.75;margin-left:4px}
+  #q{
+    margin-left:auto;font:inherit;font-size:14px;padding:8px 14px;width:220px;
+    border:1px solid var(--line);border-radius:10px;background:#fff;outline:none;
+  }
+  #q:focus{border-color:var(--pine-2);box-shadow:0 0 0 3px rgba(44,106,85,.12)}
+
+  main{display:grid;grid-template-columns:280px 1fr;gap:22px;padding:22px 32px 60px;max-width:1400px;margin:0 auto}
+  @media(max-width:900px){main{grid-template-columns:1fr}#q{width:100%;margin-left:0}}
+
+  .list{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;height:fit-content;position:sticky;top:150px}
+  .list h2{margin:0;padding:13px 16px;font-size:13px;letter-spacing:1.5px;color:var(--ink-2);
+    background:var(--paper-2);border-bottom:1px solid var(--line);font-weight:600}
+  .list ul{list-style:none;margin:0;padding:6px}
+  .list li{padding:10px 12px;border-radius:10px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:.15s}
+  .list li:hover{background:var(--pine-3)}
+  .list li.on{background:var(--pine);color:#fff}
+  .list li.on .cat{color:rgba(255,255,255,.8)}
+  .list .nm{font-weight:600;font-size:15px}
+  .list .cat{font-size:12px;color:var(--ink-2);margin-left:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}
+  .list .empty{padding:14px 16px;color:var(--ink-2);font-size:13.5px}
+
+  .detail{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 30px 30px;box-shadow:0 10px 30px rgba(35,48,43,.05)}
+  .detail .top{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;border-bottom:2px solid var(--pine-3);padding-bottom:14px}
+  .detail h3{margin:0;font-size:27px;letter-spacing:3px;color:var(--pine);font-weight:700}
+  .tag{font-size:12.5px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2);background:var(--paper-2)}
+  .tag.gold{border-color:#e2d3a0;background:#fbf5e2;color:#8a6d12}
+  .src{margin:10px 0 0;font-size:13px;color:var(--ink-2)}
+  .sec{margin-top:20px;padding-left:14px;border-left:3px solid var(--pine-3)}
+  .sec h4{margin:0 0 8px;font-size:16.5px;color:var(--pine);letter-spacing:1.2px;display:flex;align-items:center;gap:8px}
+  .sec h4::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--gold);display:inline-block;transform:rotate(45deg)}
+  .sec p{margin:0;color:var(--ink);text-align:justify}
+  .sec ul{margin:0;padding-left:2px;list-style:none}
+  .sec li{position:relative;padding-left:18px;margin:5px 0;color:var(--ink);text-align:justify}
+  .sec li::before{content:"·";position:absolute;left:2px;top:-1px;color:var(--pine-2);font-weight:900;font-size:20px;line-height:1.5}
+  .sec.warn{border-left-color:#f0cfc8}
+  .sec.warn h4{color:var(--cinnabar)}
+  .sec.warn h4::before{background:var(--cinnabar)}
+  footer{text-align:center;color:var(--ink-2);font-size:12.5px;padding:0 0 34px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>本草知识库</h1>
+    <span class="sub">性味归经 · 功效主治 · 配伍禁忌 · 现代药理</span>
+    <span class="seal">智鉴百草</span>
+  </div>
+  <nav>
+    <button data-k="herbs" class="on">本草<span class="count" id="c-herbs"></span></button>
+    <button data-k="formulas">方剂库<span class="count" id="c-formulas"></span></button>
+    <button data-k="diseases">病症库<span class="count" id="c-diseases"></span></button>
+    <input id="q" placeholder="搜索药材 / 方剂 / 病症…" />
+  </nav>
+</header>
+
+<main>
+  <aside class="list">
+    <h2 id="listTitle">药材目录</h2>
+    <ul id="list"></ul>
+  </aside>
+  <section class="detail" id="detail"></section>
+</main>
+<footer>内容依据《中药学》《方剂学》及国家中成药说明书整理，仅供教学演示与健康科普参考，不作为诊疗依据。</footer>
+
+<script>
+const KIND_NAME = { herbs: '药材目录', formulas: '方剂目录', diseases: '病症目录' };
+const LIST_HINT = { herbs: '本草', formulas: '方剂', diseases: '病症' };
+let DATA = null, kind = 'herbs', cur = '';
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function items() {
+  const arr = (DATA && DATA[kind]) || [];
+  const kw = $('#q').value.trim();
+  return kw ? arr.filter((x) => x.name.includes(kw) || JSON.stringify(x).includes(kw)) : arr;
+}
+
+function renderList() {
+  const arr = items();
+  $('#listTitle').textContent = KIND_NAME[kind];
+  const ul = $('#list');
+  if (!arr.length) { ul.innerHTML = '<li class="empty">没有匹配的条目</li>'; return; }
+  ul.innerHTML = arr.map((x) =>
+    `<li data-n="${esc(x.name)}" class="${x.name === cur ? 'on' : ''}">
+       <span class="nm">${esc(x.name)}</span><span class="cat">${esc(x.category || '')}</span>
+     </li>`).join('');
+  ul.querySelectorAll('li[data-n]').forEach((li) => {
+    li.onclick = () => { cur = li.dataset.n; renderList(); renderDetail(); };
+  });
+}
+
+function renderDetail() {
+  const x = ((DATA && DATA[kind]) || []).find((i) => i.name === cur);
+  const d = $('#detail');
+  if (!x) { d.innerHTML = '<p style="color:var(--ink-2)">请从左侧选择条目</p>'; return; }
+  const secs = (x.sections || []).map((s) => {
+    const body = s.items && s.items.length
+      ? `<ul>${s.items.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`
+      : `<p>${esc(s.text || '')}</p>`;
+    const warn = /禁忌|注意事项/.test(s.title) ? ' warn' : '';
+    return `<div class="sec${warn}"><h4>${esc(s.title)}</h4>${body}</div>`;
+  }).join('');
+  d.innerHTML = `
+    <div class="top">
+      <h3>${esc(x.name)}</h3>
+      ${x.category ? `<span class="tag gold">${esc(x.category)}</span>` : ''}
+      <span class="tag">${LIST_HINT[kind]}</span>
+    </div>
+    ${x.source ? `<p class="src">${esc(x.source)}</p>` : ''}
+    ${secs}`;
+}
+
+function switchKind(k) {
+  kind = k;
+  document.querySelectorAll('nav button').forEach((b) => b.classList.toggle('on', b.dataset.k === k));
+  const arr = DATA[k] || [];
+  cur = arr.length ? arr[0].name : '';
+  renderList(); renderDetail();
+}
+
+document.querySelectorAll('nav button').forEach((b) => { b.onclick = () => switchKind(b.dataset.k); });
+$('#q').oninput = () => { renderList(); };
+
+fetch('./data.json', { cache: 'no-store' })
+  .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+  .then((j) => {
+    DATA = j;
+    ['herbs', 'formulas', 'diseases'].forEach((k) => { $('#c-' + k).textContent = ' ' + (j[k] || []).length; });
+    switchKind('herbs');
+  })
+  .catch((e) => {
+    $('#detail').innerHTML = '<p style="color:var(--cinnabar)">数据加载失败：' + esc(e.message) + '</p>';
+  });
+</script>
+</body>
+</html>
